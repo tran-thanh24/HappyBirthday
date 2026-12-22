@@ -27,6 +27,7 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4, .font-editorial {
@@ -58,17 +59,20 @@
   color: transparent;
 }
 
-/* 3D envelope perspective utilities */
+/* 3D envelope & card flip perspective utilities (with iOS Safari prefixes) */
 .perspective-1400 {
   perspective: 1400px;
+  -webkit-perspective: 1400px;
 }
 
 .preserve-3d {
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .backface-hidden {
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* Candle flame flicker */

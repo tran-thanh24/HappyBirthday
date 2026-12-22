@@ -40,7 +40,7 @@ export const CompactInviteRsvp: React.FC = () => {
   return (
     <section
       id="invite"
-      className="relative bg-[#F2E8DC] py-20 sm:py-28 px-5 sm:px-8"
+      className="relative bg-[#F2E8DC] py-14 sm:py-28 px-4 sm:px-8"
     >
       <motion.div
         className="mx-auto max-w-3xl"
@@ -50,8 +50,8 @@ export const CompactInviteRsvp: React.FC = () => {
         transition={{ duration: 0.7 }}
       >
         {/* Tactile Luxury Cotton Paper Invitation Card */}
-        <div className="paper-texture rounded-3xl border border-[#D4B07A]/60 p-4 shadow-[0_24px_65px_rgba(58,11,24,0.12)] sm:p-7">
-          <div className="relative rounded-2xl border border-[#64172B]/20 px-6 py-10 sm:px-12 sm:py-14">
+        <div className="paper-texture rounded-2xl border border-[#D4B07A]/60 p-3 shadow-[0_24px_65px_rgba(58,11,24,0.12)] sm:rounded-3xl sm:p-7">
+          <div className="relative rounded-xl border border-[#64172B]/20 px-4 py-8 sm:rounded-2xl sm:px-12 sm:py-14">
             {/* Corner ornaments */}
             <span className="pointer-events-none absolute left-3.5 top-3.5 h-5 w-5 border-l-2 border-t-2 border-[#D4B07A]" />
             <span className="pointer-events-none absolute right-3.5 top-3.5 h-5 w-5 border-r-2 border-t-2 border-[#D4B07A]" />
@@ -69,11 +69,11 @@ export const CompactInviteRsvp: React.FC = () => {
                 {invitation.salutation}
               </p>
 
-              <h2 className="mt-2.5 font-editorial text-2xl font-semibold leading-[1.22] tracking-[0.1em] text-[#241418] sm:text-4xl">
+              <h2 className="mt-2.5 font-editorial text-[22px] font-semibold leading-[1.25] tracking-[0.06em] text-[#241418] sm:text-4xl sm:tracking-[0.1em]">
                 {invitation.guestGroup}
               </h2>
 
-              <div className="my-5 h-px w-16 bg-[#D4B07A]" />
+              <div className="my-4 h-px w-14 bg-[#D4B07A] sm:my-5 sm:w-16" />
 
               <p className="max-w-lg text-sm leading-relaxed text-[#4F3B40] sm:text-base">
                 {invitation.message}
@@ -81,7 +81,7 @@ export const CompactInviteRsvp: React.FC = () => {
             </div>
 
             {/* Event Details Grid */}
-            <div className="mt-10 grid grid-cols-1 gap-6 border-y border-[#D4B07A]/40 py-8 sm:grid-cols-2 sm:gap-8">
+            <div className="mt-8 grid grid-cols-1 gap-5 border-y border-[#D4B07A]/40 py-6 sm:mt-10 sm:grid-cols-2 sm:gap-8 sm:py-8">
               <div className="flex items-start gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#64172B]/8 text-[#64172B]">
                   <Calendar className="h-4 w-4" />
@@ -169,11 +169,11 @@ export const CompactInviteRsvp: React.FC = () => {
                 </a>
               )}
 
-              <div className="relative">
+              <div className="relative w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setCalendarOpen((v) => !v)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#64172B] px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF6F0] shadow-md transition-colors hover:bg-[#4B0F20]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#64172B] px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF6F0] shadow-md transition-colors hover:bg-[#4B0F20] sm:w-auto"
                 >
                   <CalendarPlus className="h-4 w-4 text-[#E8CFA6]" />
                   Thêm sự kiện vào lịch

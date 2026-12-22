@@ -53,7 +53,7 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpened }) => {
       aria-label="Mở thiệp mời sinh nhật Four of Us"
     >
       {/* Subtle architectural outer hairline border */}
-      <div className="pointer-events-none fixed inset-5 border border-[#E8CFA6]/15 sm:inset-8" />
+      <div className="pointer-events-none fixed inset-3 border border-[#E8CFA6]/15 sm:inset-8" />
 
       {/* Restrained warm vignette */}
       <div
@@ -87,7 +87,7 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpened }) => {
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         aria-label="Chạm để mở phong bì thiệp mời"
       >
-        <div className="relative h-[205px] w-[300px] sm:h-[240px] sm:w-[370px]">
+        <div className="relative h-[196px] w-[min(86vw,320px)] sm:h-[240px] sm:w-[370px]">
           <div className="pointer-events-none absolute -bottom-7 left-1/2 h-9 w-[84%] -translate-x-1/2 rounded-full bg-black/55 blur-xl" />
 
           {/* Envelope Base */}
@@ -205,7 +205,7 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpened }) => {
           type="button"
           onClick={handleOpen}
           disabled={stage !== 'sealed'}
-          className="rounded-full border border-[#E8CFA6]/65 bg-transparent px-8 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#FAF6F0] transition-all duration-300 hover:border-[#E8CFA6] hover:bg-[#E8CFA6] hover:text-[#2A0712] active:scale-[0.98]"
+          className="min-h-[48px] rounded-full border border-[#E8CFA6]/65 bg-transparent px-9 py-3.5 text-xs font-medium uppercase tracking-[0.24em] text-[#FAF6F0] transition-all duration-300 hover:border-[#E8CFA6] hover:bg-[#E8CFA6] hover:text-[#2A0712] active:scale-[0.98]"
         >
           Mở thiệp
         </button>

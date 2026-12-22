@@ -42,7 +42,7 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
   return (
     <section
       id="hero"
-      className="velvet-backdrop relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-6 py-8 text-[#FAF6F0] sm:px-10 sm:py-10"
+      className="velvet-backdrop relative flex min-h-[100dvh] flex-col justify-between overflow-hidden px-4 py-6 text-[#FAF6F0] sm:px-10 sm:py-10"
     >
       {/* Subtle atmospheric photography under dark editorial grade */}
       <div className="pointer-events-none absolute inset-0">
@@ -79,13 +79,13 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
       </AnimatePresence>
 
       {/* Architectural Top Bar */}
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between border-b border-[#E8CFA6]/15 pb-5">
-        <div className="flex items-center gap-3">
-          <span className="font-editorial text-lg font-semibold tracking-[0.2em] text-[#E8CFA6]">
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between border-b border-[#E8CFA6]/15 pb-4 sm:pb-5">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <span className="font-editorial text-base font-semibold tracking-[0.18em] text-[#E8CFA6] sm:text-lg sm:tracking-[0.2em]">
             IV
           </span>
           <span className="h-3.5 w-px bg-[#E8CFA6]/30" />
-          <span className="text-[11px] uppercase tracking-[0.28em] text-[#FAF6F0]/80">
+          <span className="text-[10px] uppercase tracking-[0.22em] text-[#FAF6F0]/80 sm:text-[11px] sm:tracking-[0.28em]">
             {eventConfig.companyLogoText}
           </span>
         </div>
@@ -99,31 +99,31 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
           </a>
         </nav>
 
-        <span className="text-[11px] tracking-[0.22em] text-[#E8CFA6]">
+        <span className="text-[10px] tracking-[0.18em] text-[#E8CFA6] sm:text-[11px] sm:tracking-[0.22em]">
           16 · 01 · 2027
         </span>
       </header>
 
       {/* Magazine Editorial Centerpiece */}
-      <div className="relative z-10 mx-auto my-auto flex max-w-4xl flex-col items-center py-12 text-center">
+      <div className="relative z-10 mx-auto my-auto flex max-w-4xl flex-col items-center py-8 text-center sm:py-12">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="inline-flex items-center gap-3.5"
+          className="inline-flex items-center gap-3"
         >
-          <span className="h-px w-8 bg-[#D4B07A]/60" />
-          <span className="text-[11px] font-medium uppercase tracking-[0.42em] text-[#E8CFA6]">
+          <span className="h-px w-6 bg-[#D4B07A]/60 sm:w-8" />
+          <span className="text-[10px] font-medium uppercase tracking-[0.34em] text-[#E8CFA6] sm:text-[11px] sm:tracking-[0.42em]">
             Private Birthday Soirée
           </span>
-          <span className="h-px w-8 bg-[#D4B07A]/60" />
+          <span className="h-px w-6 bg-[#D4B07A]/60 sm:w-8" />
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 22 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 font-editorial text-5xl font-normal leading-[1.1] tracking-[0.06em] text-[#FAF6F0] sm:text-7xl md:text-8xl"
+          className="mt-5 font-editorial text-[46px] font-normal leading-[1.08] tracking-[0.06em] text-[#FAF6F0] sm:mt-6 sm:text-7xl md:text-8xl"
         >
           {eventConfig.eventName}
         </motion.h1>
@@ -132,7 +132,7 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
           initial={{ opacity: 0, y: 18 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
           transition={{ duration: 0.85, delay: 0.45 }}
-          className="text-gold-gradient mt-3 py-1 font-editorial text-xl font-medium leading-[1.25] tracking-[0.14em] uppercase sm:text-3xl"
+          className="text-gold-gradient mt-2.5 py-1 font-editorial text-[18px] font-medium leading-[1.25] tracking-[0.1em] uppercase sm:mt-3 sm:text-3xl sm:tracking-[0.14em]"
         >
           {eventConfig.tagline}
         </motion.p>
@@ -141,7 +141,7 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.85, delay: 0.65 }}
-          className="mt-6 max-w-lg font-editorial text-xl italic leading-relaxed text-[#FAF6F0]/85 sm:text-2xl"
+          className="mt-5 max-w-md px-2 font-editorial text-lg italic leading-relaxed text-[#FAF6F0]/85 sm:mt-6 sm:max-w-lg sm:text-2xl"
         >
           “{eventConfig.heroQuote}”
         </motion.p>
@@ -151,11 +151,13 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
           initial={{ opacity: 0 }}
           animate={ready ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.22em] text-[#E8CFA6]/80"
+          className="mt-6 flex max-w-xs flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-[11px] uppercase tracking-[0.16em] text-[#E8CFA6]/80 sm:mt-7 sm:max-w-none sm:gap-x-3 sm:text-xs sm:tracking-[0.22em]"
         >
           {eventConfig.celebrants.map((c, i) => (
             <React.Fragment key={c.id}>
-              <span>{c.name.split(' ').slice(-2).join(' ')}</span>
+              <span className="whitespace-nowrap">
+                {c.name.split(' ').slice(-2).join(' ')}
+              </span>
               {i < eventConfig.celebrants.length - 1 && (
                 <span className="text-[#D4B07A]/45">·</span>
               )}
@@ -168,12 +170,12 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.85, delay: 0.95 }}
-          className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
+          className="mt-8 flex w-full max-w-[290px] flex-col items-stretch gap-3 sm:mt-10 sm:w-auto sm:max-w-none sm:flex-row sm:items-center"
         >
           <button
             type="button"
             onClick={handleToast}
-            className={`group inline-flex items-center gap-2.5 rounded-full border px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-300 active:scale-[0.97] ${
+            className={`group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] transition-all duration-300 active:scale-[0.97] sm:px-7 sm:tracking-[0.2em] ${
               toasted
                 ? 'border-[#E8CFA6] bg-[#D4B07A] text-[#2A0712]'
                 : 'border-[#E8CFA6]/70 bg-[#FAF6F0]/8 text-[#FAF6F0] backdrop-blur-md hover:border-[#E8CFA6] hover:bg-[#D4B07A] hover:text-[#2A0712]'
@@ -181,12 +183,12 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
           >
             {toasted ? (
               <>
-                <Check className="h-4 w-4" />
+                <Check className="h-4 w-4 shrink-0" />
                 <span>Đã nâng ly · Cheers! ({toastCount})</span>
               </>
             ) : (
               <>
-                <Wine className="h-4 w-4 text-[#E8CFA6] transition-transform group-hover:-rotate-12 group-hover:text-[#2A0712]" />
+                <Wine className="h-4 w-4 shrink-0 text-[#E8CFA6] transition-transform group-hover:-rotate-12 group-hover:text-[#2A0712]" />
                 <span>Nâng ly chúc mừng ({toastCount})</span>
               </>
             )}
@@ -194,7 +196,7 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
 
           <a
             href="#invite"
-            className="inline-flex items-center gap-2 rounded-full border border-[#FAF6F0]/25 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF6F0]/85 transition-colors hover:border-[#E8CFA6]/70 hover:text-[#E8CFA6]"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#FAF6F0]/25 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF6F0]/85 transition-colors hover:border-[#E8CFA6]/70 hover:text-[#E8CFA6] sm:tracking-[0.2em]"
           >
             Xem lời mời
           </a>

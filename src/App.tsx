@@ -40,8 +40,8 @@ export function App() {
         <CompactInviteRsvp />
       </main>
 
-      {/* Minimal Editorial Footer */}
-      <footer className="velvet-backdrop flex flex-col items-center justify-between gap-2 border-t border-[#E8CFA6]/20 px-6 py-7 text-center text-xs text-[#E8CFA6]/75 sm:flex-row sm:px-10">
+      {/* Minimal Editorial Footer (extra bottom space on mobile so floating music pill never overlaps) */}
+      <footer className="velvet-backdrop flex flex-col items-center justify-between gap-2 border-t border-[#E8CFA6]/20 px-6 pt-7 pb-20 text-center text-xs text-[#E8CFA6]/75 sm:flex-row sm:px-10 sm:py-7">
         <p className="tracking-[0.22em] uppercase">
           {eventConfig.eventName} · {eventConfig.tagline}
         </p>

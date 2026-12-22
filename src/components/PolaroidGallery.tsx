@@ -15,7 +15,7 @@ export const PolaroidGallery: React.FC = () => {
   return (
     <section
       id="polaroids"
-      className="paper-texture relative py-20 sm:py-28 px-5 sm:px-8"
+      className="paper-texture relative py-14 sm:py-28 px-4 sm:px-8"
     >
       <div className="mx-auto max-w-6xl">
         {/* Editorial Heading */}
@@ -40,7 +40,7 @@ export const PolaroidGallery: React.FC = () => {
         </motion.div>
 
         {/* 4 Refined Editorial 3D Flip Portrait Cards */}
-        <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 sm:gap-7 lg:grid-cols-4">
           {eventConfig.celebrants.map((person, idx) => {
             const isFlipped = flippedIds.includes(person.id);
             const issueNumber = `0${idx + 1}`;
@@ -48,7 +48,7 @@ export const PolaroidGallery: React.FC = () => {
             return (
               <motion.div
                 key={person.id}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -6 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -57,7 +57,7 @@ export const PolaroidGallery: React.FC = () => {
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="perspective-1400 relative h-[465px] w-full cursor-pointer"
+                className="perspective-1400 relative mx-auto h-[435px] w-full max-w-[330px] cursor-pointer sm:h-[465px] sm:max-w-none"
                 onClick={() => toggleFlip(person.id)}
                 role="button"
                 tabIndex={0}
@@ -76,7 +76,10 @@ export const PolaroidGallery: React.FC = () => {
                   transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {/* FRONT: Clean Luxury Editorial Print */}
-                  <div className="backface-hidden absolute inset-0 flex flex-col rounded-xl border border-[#D4B07A]/45 bg-white p-3.5 pb-4 shadow-[0_18px_45px_rgba(58,11,24,0.09)]">
+                  <div
+                    className="backface-hidden absolute inset-0 flex flex-col rounded-xl border border-[#D4B07A]/45 bg-white p-3.5 pb-4 shadow-[0_18px_45px_rgba(58,11,24,0.09)]"
+                    style={{ transform: 'translateZ(1px)' }}
+                  >
                     <div
                       className="relative flex-1 overflow-hidden rounded-lg"
                       style={{
@@ -146,7 +149,7 @@ export const PolaroidGallery: React.FC = () => {
                   <div
                     className="backface-hidden paper-texture absolute inset-0 flex flex-col justify-between overflow-hidden rounded-xl border p-5 shadow-[0_18px_45px_rgba(58,11,24,0.12)]"
                     style={{
-                      transform: 'rotateY(180deg)',
+                      transform: 'rotateY(180deg) translateZ(1px)',
                       borderColor: `${person.accentColor}55`,
                     }}
                   >
