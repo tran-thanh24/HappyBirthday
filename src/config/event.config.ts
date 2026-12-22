@@ -7,6 +7,8 @@ import type { EventConfig } from '../types';
  * địa điểm, danh sách 4 nhân vật chính, chương trình và bảng màu
  * ngay tại file này mà không cần chỉnh sửa các component giao diện.
  */
+const BASE_URL = import.meta.env.BASE_URL;
+
 export const eventConfig: EventConfig = {
   eventName: 'FOUR OF US',
   tagline: 'MỘT NGÀY – BỐN ĐIỀU ƯỚC',
@@ -15,7 +17,7 @@ export const eventConfig: EventConfig = {
   companyName: 'CÔNG TY CỔ PHẦN CÔNG NGHỆ PHẨM BA ĐÌNH',
   companyLogoText: 'BFCHEM',
   companyLogoUrl: '', // Để trống để dùng monogram cao cấp, hoặc dán đường dẫn logo PNG/SVG
-  heroImageUrl: '/images/hero-cake.jpg',
+  heroImageUrl: `${BASE_URL}images/hero-cake.jpg`,
 
   envelope: {
     teaser: 'Bạn có một lời mời đặc biệt',
@@ -52,7 +54,7 @@ export const eventConfig: EventConfig = {
 
   audio: {
     // File nhạc nền trong /public/audio/ — để trống nếu muốn dùng giai điệu piano Web Audio tích hợp sẵn.
-    backgroundMusicUrl: '/audio/happy-birthday-remix.mp3',
+    backgroundMusicUrl: `${BASE_URL}audio/happy-birthday-remix.mp3`,
     trackTitle: 'Happy Birthday (Remix)',
     defaultVolume: 0.45,
   },
