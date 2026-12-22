@@ -14,8 +14,8 @@ export const eventConfig: EventConfig = {
   tagline: 'MỘT NGÀY – BỐN ĐIỀU ƯỚC',
   subtitle: 'Tiệc Sinh Nhật Đặc Biệt',
   heroQuote: 'Cùng nâng ly, thổi nến và lưu giữ những khoảnh khắc đẹp.',
-  companyName: 'CÔNG TY CỔ PHẦN CÔNG NGHỆ PHẨM BA ĐÌNH',
-  companyLogoText: 'BFCHEM',
+  companyName: 'Private Birthday Soirée',
+  companyLogoText: 'FOUR OF US',
   companyLogoUrl: '', // Để trống để dùng monogram cao cấp, hoặc dán đường dẫn logo PNG/SVG
   heroImageUrl: `${BASE_URL}images/hero-cake.jpg`,
 
