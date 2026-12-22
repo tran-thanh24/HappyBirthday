@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #64172B;
+  --color-burgundy-deep: #3A0B18;
+  --color-burgundy-soft: #7E243B;
+  --color-cream: #FAF6F0;
+  --color-cream-warm: #F2E8DC;
+  --color-champagne: #D4B07A;
+  --color-champagne-light: #E8CFA6;
+  --color-dusty-rose: #C68A94;
+  --color-ink: #241418;
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Luxury cotton paper subtle grain */
+.paper-texture {
+  background-color: #FAF6F0;
+  background-image:
+    radial-gradient(rgba(100, 23, 43, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(212, 176, 122, 0.05) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Velvet dark editorial backdrop */
+.velvet-backdrop {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(126, 36, 59, 0.42) 0%, rgba(58, 11, 24, 0.96) 58%, #21060E 100%);
+}
+
+/* Gold shimmer text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F3DFBE 0%, #D4B07A 45%, #F6E6CA 70%, #B88E54 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 3D envelope perspective utilities */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Candle flame flicker */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  25% {
+    transform: translateX(-50%) scale(0.95, 1.07) rotate(1.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.04, 0.96) rotate(-1deg);
+    opacity: 0.92;
+  }
+  75% {
+    transform: translateX(-50%) scale(0.97, 1.04) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+.animate-flame {
+  animation: flame-flicker 1.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Soft floating dust particles */
+@keyframes float-dust {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-90px) translateX(14px);
+    opacity: 0;
+  }
+}
+
+.animate-dust {
+  animation: float-dust var(--dust-duration, 7s) ease-in-out var(--dust-delay, 0s) infinite;
+}
+
+/* Equalizer bars for music toggle */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eq-bar 0.7s ease-in-out 0.15s infinite;
+}
+.animate-eq-3 {
+  animation: eq-bar 1.05s ease-in-out 0.3s infinite;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-flame,
+  .animate-dust,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3 {
+    animation: none !important;
+  }
+}

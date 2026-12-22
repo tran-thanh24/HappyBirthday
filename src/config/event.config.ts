@@ -1,0 +1,236 @@
+import type { EventConfig } from '../types';
+
+/**
+ * CẤU HÌNH TRUNG TÂM SỰ KIỆN — FOUR OF US
+ * -----------------------------------------------------------
+ * Bạn có thể chỉnh sửa toàn bộ nội dung, hình ảnh, thời gian,
+ * địa điểm, danh sách 4 nhân vật chính, chương trình và bảng màu
+ * ngay tại file này mà không cần chỉnh sửa các component giao diện.
+ */
+export const eventConfig: EventConfig = {
+  eventName: 'FOUR OF US',
+  tagline: 'MỘT NGÀY – BỐN ĐIỀU ƯỚC',
+  subtitle: 'Tiệc Sinh Nhật Đặc Biệt',
+  heroQuote: 'Cùng nâng ly, thổi nến và lưu giữ những khoảnh khắc đẹp.',
+  companyName: 'CÔNG TY CỔ PHẦN CÔNG NGHỆ PHẨM BA ĐÌNH',
+  companyLogoText: 'BFCHEM',
+  companyLogoUrl: '', // Để trống để dùng monogram cao cấp, hoặc dán đường dẫn logo PNG/SVG
+  heroImageUrl: '/images/hero-cake.jpg',
+
+  envelope: {
+    teaser: 'Bạn có một lời mời đặc biệt',
+    buttonLabel: 'Chạm để mở thiệp',
+    sealText: 'IV',
+    editionLabel: 'Private Birthday Soirée',
+  },
+
+  invitation: {
+    salutation: 'Trân trọng kính mời',
+    guestGroup: 'BẠN VÀ TOÀN THỂ ĐỒNG NGHIỆP',
+    message:
+      'Đến tham dự buổi tiệc sinh nhật và cùng chúng tôi tạo nên những khoảnh khắc đáng nhớ.',
+    dateDisplay: 'Thứ Bảy, ngày 16 tháng 01 năm 2027',
+    timeDisplay: '18:00 – 23:00',
+    venueName: 'Đang cập nhật',
+    venueAddress: 'Địa điểm cụ thể sẽ được thông báo sớm tới mọi người',
+    dressCode: 'Burgundy · Kem Ngà · Vàng Champagne · Hồng Cổ Điển',
+    dressCodeColors: [
+      { name: 'Đỏ Burgundy', hex: '#64172B' },
+      { name: 'Trắng Kem', hex: '#F6EFE6' },
+      { name: 'Vàng Champagne', hex: '#D4B07A' },
+      { name: 'Hồng Cổ Điển', hex: '#C68A94' },
+    ],
+    googleMapsUrl: '',
+  },
+
+  dateTime: {
+    startIso: '2027-01-16T18:00:00+07:00',
+    endIso: '2027-01-16T23:00:00+07:00',
+    timezone: 'Asia/Ho_Chi_Minh',
+    startedMessage: 'Bữa tiệc đã bắt đầu!',
+  },
+
+  audio: {
+    // File nhạc nền trong /public/audio/ — để trống nếu muốn dùng giai điệu piano Web Audio tích hợp sẵn.
+    backgroundMusicUrl: '/audio/happy-birthday-remix.mp3',
+    trackTitle: 'Happy Birthday (Remix)',
+    defaultVolume: 0.45,
+  },
+
+  palette: {
+    burgundy: '#64172B',
+    burgundyDeep: '#3A0B18',
+    cream: '#FAF6F0',
+    creamWarm: '#F2E8DC',
+    champagne: '#D4B07A',
+    champagneLight: '#E8CFA6',
+    dustyRose: '#C68A94',
+    ink: '#241418',
+  },
+
+  celebrants: [
+    {
+      id: 'cong-thanh',
+      name: 'Trần Công Thành',
+      role: 'Nhân viên Kỹ thuật Website & Dữ liệu',
+      department: 'Kỹ thuật Website & Dữ liệu',
+      birthDate: '01 Tháng 01',
+      shortIntro:
+        'Người âm thầm giữ cho hệ thống website và dữ liệu vận hành mượt mà, luôn sáng tạo, chỉn chu và sẵn sàng hỗ trợ đồng nghiệp.',
+      personalWish:
+        'Chúc Công Thành bước sang tuổi mới nhiều sức khỏe, bứt phá trong công việc, mọi dự án đều hanh thông và luôn giữ nguồn năng lượng tích cực.',
+      candleWish:
+        'Chúc tuổi mới thật nhiều trải nghiệm đáng nhớ, công việc thuận lợi và mọi dự định đều thành công rực rỡ.',
+      portraitUrl: '', // Thêm đường dẫn ảnh chân dung vào /public/images/ khi có
+      accentColor: '#7A2237',
+      accentSoft: '#F4E5E8',
+      monogram: 'CT',
+      quote: 'Tinh gọn trong tư duy, vững vàng trong từng bước tiến.',
+    },
+    {
+      id: 'vuong-an-ngan',
+      name: 'Vương An Ngân',
+      role: 'Nhân viên Admin',
+      department: 'Hành chính – Admin',
+      birthDate: '12 Tháng 01',
+      shortIntro:
+        'Gương mặt thân thiện, tận tâm và khéo léo — người luôn chăm lo chu đáo từng chi tiết nhỏ để văn phòng luôn ấm áp và ngăn nắp.',
+      personalWish:
+        'Chúc An Ngân một tuổi mới thật bình an, rạng rỡ, công việc suôn sẻ và luôn tràn ngập niềm vui bên gia đình cùng đồng nghiệp.',
+      candleWish:
+        'Mong tuổi mới mang đến thật nhiều dịu dàng, sức khỏe dồi dào và những khoảnh khắc hạnh phúc trọn vẹn.',
+      portraitUrl: '', // Thêm đường dẫn ảnh chân dung vào /public/images/ khi có
+      accentColor: '#9E3A4E',
+      accentSoft: '#F6E6E9',
+      monogram: 'AN',
+      quote: 'Sự chu đáo tạo nên những kết nối bền lâu nhất.',
+    },
+    {
+      id: 'huong-giang',
+      name: 'Đào Thị Hương Giang',
+      role: 'Nhân viên Kế toán Bán hàng',
+      department: 'Kế toán Bán hàng',
+      birthDate: '13 Tháng 01',
+      shortIntro:
+        'Điềm đạm, cẩn trọng và giàu kinh nghiệm — điểm tựa tin cậy trong từng con số và luôn mang lại cảm giác an tâm cho cả tập thể.',
+      personalWish:
+        'Chúc chị Hương Giang tuổi mới thật nhiều sức khỏe, gia đình hạnh phúc viên mãn, công việc thuận buồm xuôi gió và mãi tươi trẻ.',
+      candleWish:
+        'Chúc năm mới bình an, mọi con số đều tròn đầy và mỗi ngày trôi qua đều nhẹ nhàng, vui vẻ.',
+      portraitUrl: '', // Thêm đường dẫn ảnh chân dung vào /public/images/ khi có
+      accentColor: '#B8727E',
+      accentSoft: '#F8ECEE',
+      monogram: 'HG',
+      quote: 'Vững vàng từ những điều nhỏ bé, trọn vẹn trong từng khoảnh khắc.',
+    },
+    {
+      id: 'tuan-minh',
+      name: 'Trần Tuấn Minh',
+      role: 'Nhân viên Data Analyst',
+      department: 'Data Analyst',
+      birthDate: '30 Tháng 01',
+      shortIntro:
+        'Trẻ trung, sắc bén và nhạy bén với những con số — người luôn biến dữ liệu thành góc nhìn sáng rõ và mang tới tinh thần tươi mới.',
+      personalWish:
+        'Chúc Tuấn Minh tuổi mới thật nhiều bứt phá, tư duy ngày càng sắc bén, chinh phục thêm nhiều cột mốc mới và luôn vui vẻ, nhiệt huyết.',
+      candleWish:
+        'Chúc cho chặng đường tuổi mới rực rỡ, nhiều cơ hội lớn và luôn giữ lửa đam mê trong công việc.',
+      portraitUrl: '', // Thêm đường dẫn ảnh chân dung vào /public/images/ khi có
+      accentColor: '#B58B52',
+      accentSoft: '#F7EFE2',
+      monogram: 'TM',
+      quote: 'Mỗi con số đều kể một câu chuyện đáng giá.',
+    },
+  ],
+
+  timeline: [
+    {
+      id: 'welcome',
+      time: '18:30',
+      title: 'Đón khách',
+      description:
+        'Check-in trong không gian nến hoa ấm áp, thưởng thức welcome drink và gửi lời chúc vào sổ lưu bút.',
+      icon: 'welcome',
+    },
+    {
+      id: 'photo',
+      time: '19:00',
+      title: 'Chụp ảnh kỷ niệm',
+      description:
+        'Lưu giữ những khung hình thanh lịch tại khu vực backdrop hoa tươi cùng bốn nhân vật chính.',
+      icon: 'camera',
+    },
+    {
+      id: 'toast',
+      time: '19:30',
+      title: 'Chúc mừng 4 nhân vật chính',
+      description:
+        'Cùng nâng ly champagne, lắng nghe những chia sẻ bất ngờ và lời chúc thân thương từ đồng nghiệp.',
+      icon: 'toast',
+    },
+    {
+      id: 'cake',
+      time: '20:00',
+      title: 'Thổi nến và cắt bánh',
+      description:
+        'Khoảnh khắc đặc biệt nhất buổi tối — thắp sáng bốn ngọn nến và gửi gắm bốn điều ước cho tuổi mới.',
+      icon: 'cake',
+    },
+    {
+      id: 'dining',
+      time: '20:20',
+      title: 'Dùng tiệc',
+      description:
+        'Thưởng thức thực đơn tối tinh tế trong tiếng nhạc nhẹ nhàng và những câu chuyện thân tình.',
+      icon: 'dining',
+    },
+    {
+      id: 'games',
+      time: '21:00',
+      title: 'Giao lưu và trò chơi',
+      description:
+        'Mini-game gắn kết, trao quà bí mật và khép lại đêm tiệc bằng thật nhiều tiếng cười.',
+      icon: 'sparkles',
+    },
+  ],
+
+  departments: [
+    'Kỹ thuật Website & Dữ liệu',
+    'Data Analyst',
+    'Kế toán',
+    'Hành chính – Admin',
+    'Kinh doanh',
+    'Ban Giám Đốc',
+    'Khách Mời',
+  ],
+
+  initialWishes: [
+    {
+      id: 'seed-1',
+      sender_name: 'Ban Tổ Chức',
+      recipient_id: 'all',
+      recipient_label: 'Cả 4 nhân vật chính',
+      message:
+        'Chúc Minh Anh, Quốc Bảo, Thảo Vy và Hoàng Nam một tuổi mới thật rực rỡ, bình an và ngập tràn những khoảnh khắc đáng nhớ bên nhau!',
+      created_at: '2026-12-20T09:00:00+07:00',
+    },
+    {
+      id: 'seed-2',
+      sender_name: 'Lan Phương',
+      recipient_id: 'minh-anh',
+      recipient_label: 'Nguyễn Minh Anh',
+      message:
+        'Chúc chị Minh Anh tuổi mới luôn xinh đẹp, dịu dàng và có thêm thật nhiều dự án để đời nhé!',
+      created_at: '2026-12-21T14:30:00+07:00',
+    },
+    {
+      id: 'seed-3',
+      sender_name: 'Đức Thịnh',
+      recipient_id: 'quoc-bao',
+      recipient_label: 'Trần Quốc Bảo',
+      message:
+        'Happy Birthday anh Bảo! Chúc anh code đâu mượt đó, luôn vui vẻ và sớm chinh phục mọi mục tiêu mới.',
+      created_at: '2026-12-22T10:15:00+07:00',
+    },
+  ],
+};
