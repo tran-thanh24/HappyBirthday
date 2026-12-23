@@ -1,15 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-burgundy: #64172B;
-  --color-burgundy-deep: #3A0B18;
-  --color-burgundy-soft: #7E243B;
-  --color-cream: #FAF6F0;
-  --color-cream-warm: #F2E8DC;
-  --color-champagne: #D4B07A;
-  --color-champagne-light: #E8CFA6;
-  --color-dusty-rose: #C68A94;
-  --color-ink: #241418;
+  --color-emerald-deep: #053B2E;
+  --color-emerald-rich: #064E3B;
+  --color-coral: #FF5E3A;
+  --color-coral-soft: #FF8566;
+  --color-sunburst: #FACC15;
+  --color-cream: #FFF9F2;
+  --color-cream-warm: #FFF1E0;
+  --color-ink: #112A22;
 
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
@@ -35,31 +34,33 @@
   }
 }
 
-/* Luxury cotton paper subtle grain */
+/* Fresh sunlit warm surface with subtle celebratory dots */
 .paper-texture {
-  background-color: #FAF6F0;
+  background-color: #FFF9F2;
   background-image:
-    radial-gradient(rgba(100, 23, 43, 0.03) 1px, transparent 0),
-    radial-gradient(rgba(212, 176, 122, 0.05) 1px, transparent 0);
+    radial-gradient(rgba(6, 78, 59, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(255, 94, 58, 0.05) 1px, transparent 0);
   background-size: 28px 28px;
   background-position: 0 0, 14px 14px;
 }
 
-/* Velvet dark editorial backdrop */
+/* Vibrant Emerald & Sunset Party backdrop */
 .velvet-backdrop {
   background:
-    radial-gradient(circle at 50% 25%, rgba(126, 36, 59, 0.42) 0%, rgba(58, 11, 24, 0.96) 58%, #21060E 100%);
+    radial-gradient(circle at 18% 20%, rgba(255, 94, 58, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(250, 204, 21, 0.2) 0%, transparent 48%),
+    radial-gradient(circle at 50% 35%, rgba(16, 122, 92, 0.42) 0%, rgba(5, 59, 46, 0.96) 62%, #03261E 100%);
 }
 
-/* Gold shimmer text */
+/* Bold Sunset Coral-Gold gradient text */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #F3DFBE 0%, #D4B07A 45%, #F6E6CA 70%, #B88E54 100%);
+  background: linear-gradient(125deg, #FEF08A 0%, #FACC15 35%, #FF8A5B 72%, #FF5E3A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* 3D envelope & card flip perspective utilities (with iOS Safari prefixes) */
+/* 3D perspective utilities (with iOS Safari prefixes) */
 .perspective-1400 {
   perspective: 1400px;
   -webkit-perspective: 1400px;
@@ -75,42 +76,17 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* Candle flame flicker */
-@keyframes flame-flicker {
-  0%, 100% {
-    transform: translateX(-50%) scale(1, 1) rotate(-1.5deg);
-    opacity: 0.96;
-  }
-  25% {
-    transform: translateX(-50%) scale(0.95, 1.07) rotate(1.5deg);
-    opacity: 1;
-  }
-  50% {
-    transform: translateX(-50%) scale(1.04, 0.96) rotate(-1deg);
-    opacity: 0.92;
-  }
-  75% {
-    transform: translateX(-50%) scale(0.97, 1.04) rotate(2deg);
-    opacity: 1;
-  }
-}
-
-.animate-flame {
-  animation: flame-flicker 1.9s ease-in-out infinite;
-  transform-origin: bottom center;
-}
-
-/* Soft floating dust particles */
+/* Soft floating light dust */
 @keyframes float-dust {
   0% {
     transform: translateY(0px) translateX(0px);
     opacity: 0;
   }
   20% {
-    opacity: 0.7;
+    opacity: 0.75;
   }
   80% {
-    opacity: 0.5;
+    opacity: 0.55;
   }
   100% {
     transform: translateY(-90px) translateX(14px);
@@ -142,12 +118,10 @@
   animation: eq-bar 1.05s ease-in-out 0.3s infinite;
 }
 
-/* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-flame,
   .animate-dust,
   .animate-eq-1,
   .animate-eq-2,

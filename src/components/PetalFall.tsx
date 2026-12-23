@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-const PETAL_COLORS = ['#E8CFA6', '#D9A7B0', '#C68A94', '#F3DFBE', '#A84B5F'];
+const PETAL_COLORS = ['#FF5E3A', '#FACC15', '#34D399', '#FB923C', '#FDA4AF'];
 
 export const PetalFall: React.FC = () => {
   const reducedMotion = useReducedMotion();

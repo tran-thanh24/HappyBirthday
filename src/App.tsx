@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { EnvelopeReveal } from './components/EnvelopeReveal';
 import { SoireeHero } from './components/SoireeHero';
-import { PolaroidGallery } from './components/PolaroidGallery';
+import { SpotlightStage } from './components/SpotlightStage';
 import { CompactInviteRsvp } from './components/CompactInviteRsvp';
 import { MusicControl } from './components/MusicControl';
 import { PetalFall } from './components/PetalFall';
@@ -30,23 +30,23 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#FAF6F0] text-[#241418]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#FFF9F2] text-[#112A22]">
       <AnimatePresence>
         {!opened && <EnvelopeReveal onOpened={handleOpened} />}
       </AnimatePresence>
 
       <main>
         <SoireeHero ready={opened} />
-        <PolaroidGallery />
+        <SpotlightStage />
         <CompactInviteRsvp />
       </main>
 
-      {/* Minimal Editorial Footer (extra bottom space on mobile so floating music pill never overlaps) */}
-      <footer className="velvet-backdrop flex flex-col items-center justify-between gap-2 border-t border-[#E8CFA6]/20 px-6 pt-7 pb-20 text-center text-xs text-[#E8CFA6]/75 sm:flex-row sm:px-10 sm:py-7">
-        <p className="tracking-[0.22em] uppercase">
+      {/* Vibrant Emerald Footer */}
+      <footer className="velvet-backdrop flex flex-col items-center justify-between gap-2 border-t border-[#FACC15]/20 px-6 pt-7 pb-20 text-center text-xs text-[#FEF08A]/85 sm:flex-row sm:px-10 sm:py-7">
+        <p className="font-medium tracking-[0.22em] uppercase">
           {eventConfig.eventName} · {eventConfig.tagline}
         </p>
-        <p className="text-[11px] tracking-[0.16em] text-[#FAF6F0]/55 uppercase">
+        <p className="text-[11px] tracking-[0.16em] text-[#FFF9F2]/65 uppercase">
           {eventConfig.companyName}
         </p>
       </footer>
