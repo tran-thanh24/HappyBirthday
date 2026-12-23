@@ -250,8 +250,8 @@ export const BloomStage: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
-                {/* DESKTOP: 4 Expanding Cinema Strips */}
-                <div className="hidden h-[540px] gap-3.5 lg:flex">
+                {/* DESKTOP: 4 Expanding Cinema Strips (Expanded = 2-Column Unobstructed Portrait + Story) */}
+                <div className="hidden h-[500px] gap-3.5 lg:flex">
                   {celebrants.map((person, idx) => {
                     const isActive = idx === activeIndex;
                     const issue = `0${idx + 1}`;
@@ -262,8 +262,8 @@ export const BloomStage: React.FC = () => {
                         layout
                         onClick={() => setActiveIndex(idx)}
                         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                        className={`relative cursor-pointer overflow-hidden rounded-2xl border transition-colors duration-500 ${
-                          isActive ? 'flex-[3.2]' : 'flex-[0.85] hover:flex-[1.05]'
+                        className={`relative cursor-pointer overflow-hidden rounded-2xl border bg-[#111118] transition-colors duration-500 ${
+                          isActive ? 'flex-[4.2]' : 'flex-[0.72] hover:flex-[0.92]'
                         }`}
                         style={{
                           borderColor: isActive
@@ -271,117 +271,130 @@ export const BloomStage: React.FC = () => {
                             : 'rgba(255,255,255,0.12)',
                         }}
                       >
-                        {/* Full-bleed Portrait Background */}
-                        <img
-                          src={person.portraitUrl}
-                          alt={person.name}
-                          decoding="async"
-                          className={`h-full w-full object-cover object-top transition-all duration-700 ${
-                            isActive
-                              ? 'scale-100 brightness-95'
-                              : 'scale-105 brightness-[0.42] grayscale-[35%]'
-                          }`}
-                        />
-
-                        {/* Cinematic Gradient Overlay */}
-                        <div
-                          className="pointer-events-none absolute inset-0"
-                          style={{
-                            background: isActive
-                              ? 'linear-gradient(180deg, rgba(7,7,10,0.25) 0%, rgba(7,7,10,0.12) 38%, rgba(7,7,10,0.88) 78%, rgba(7,7,10,0.97) 100%)'
-                              : 'linear-gradient(180deg, rgba(7,7,10,0.45) 0%, rgba(7,7,10,0.82) 100%)',
-                          }}
-                        />
-
-                        {/* Top Issue Pill */}
-                        <div className="absolute left-4 top-4 flex items-center gap-2">
-                          <span
-                            className="rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.2em]"
-                            style={{
-                              backgroundColor: isActive
-                                ? person.accentColor
-                                : 'rgba(255,255,255,0.12)',
-                              color: isActive ? '#07070A' : '#F8F5F0',
-                            }}
-                          >
-                            {issue}
-                          </span>
-                          {isActive && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[11px] font-medium text-[#F5D08A] backdrop-blur-md">
-                              <CalendarHeart className="h-3 w-3" />
-                              {person.birthDate}
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Collapsed Strip Vertical Name */}
-                        {!isActive && (
-                          <div className="absolute inset-x-0 bottom-6 flex flex-col items-center px-2 text-center">
-                            <p
-                              className="font-editorial text-xl font-medium tracking-wider text-[#F8F5F0]/90"
-                              style={{ writingMode: 'vertical-rl' }}
-                            >
-                              {person.name}
-                            </p>
-                          </div>
-                        )}
-
-                        {/* Expanded Active Story & Wish Overlay */}
-                        {isActive && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: 0.12 }}
-                            className="absolute inset-x-0 bottom-0 p-7"
-                          >
-                            <p
-                              className="text-[11px] font-semibold uppercase tracking-[0.22em]"
-                              style={{ color: person.accentColor }}
-                            >
-                              {person.role}
-                            </p>
-                            <h3 className="mt-1.5 font-editorial text-4xl font-semibold text-[#F8F5F0]">
-                              {person.name}
-                            </h3>
-                            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#F8F5F0]/80">
-                              {person.shortIntro}
-                            </p>
-
-                            <blockquote
-                              className="mt-4 rounded-xl border-l-2 bg-black/45 px-4 py-3 backdrop-blur-md"
-                              style={{ borderColor: person.accentColor }}
-                            >
-                              <p className="font-editorial text-lg italic leading-relaxed text-[#FFF7DF]">
-                                “{person.personalWish}”
-                              </p>
-                            </blockquote>
-
-                            <div className="mt-4 flex items-center justify-between">
-                              <button
-                                type="button"
-                                onClick={(e) =>
-                                  handleCheer(e, person.id, person.accentColor)
-                                }
-                                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#07070A] shadow-lg transition-transform hover:scale-105 active:scale-95"
-                                style={{ backgroundColor: person.accentColor }}
-                              >
-                                <Heart
-                                  className={`h-3.5 w-3.5 ${
-                                    cheeredIds.includes(person.id)
-                                      ? 'fill-[#07070A]'
-                                      : ''
-                                  }`}
-                                />
-                                <span>
-                                  Chúc mừng ({cheers[person.id] || 0})
-                                </span>
-                              </button>
-
-                              <span className="font-editorial text-sm italic text-[#F8F5F0]/60">
-                                — {person.quote}
+                        {!isActive ? (
+                          /* Collapsed Vertical Strip */
+                          <>
+                            <img
+                              src={person.portraitUrl}
+                              alt={person.name}
+                              decoding="async"
+                              className="h-full w-full scale-105 object-cover object-center brightness-[0.45] grayscale-[30%] transition-all duration-500 hover:brightness-[0.6]"
+                            />
+                            <div
+                              className="pointer-events-none absolute inset-0"
+                              style={{
+                                background:
+                                  'linear-gradient(180deg, rgba(7,7,10,0.4) 0%, rgba(7,7,10,0.86) 100%)',
+                              }}
+                            />
+                            <div className="absolute left-1/2 top-4 -translate-x-1/2">
+                              <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold tracking-[0.2em] text-[#F8F5F0] backdrop-blur-sm">
+                                {issue}
                               </span>
                             </div>
-                          </motion.div>
+                            <div className="absolute inset-x-0 bottom-6 flex flex-col items-center px-2 text-center">
+                              <p
+                                className="font-editorial text-xl font-medium tracking-wider text-[#F8F5F0]/90"
+                                style={{ writingMode: 'vertical-rl' }}
+                              >
+                                {person.name}
+                              </p>
+                            </div>
+                          </>
+                        ) : (
+                          /* Expanded 2-Column Editorial Spread — Zero Text Covering Face! */
+                          <div className="grid h-full grid-cols-12">
+                            {/* Left: 100% Unobstructed Crisp Portrait */}
+                            <div className="relative col-span-5 h-full overflow-hidden bg-[#0A0A0F]">
+                              <img
+                                src={person.portraitUrl}
+                                alt={person.name}
+                                decoding="async"
+                                className="h-full w-full object-cover object-center"
+                              />
+                              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20" />
+                              <div className="absolute left-4 top-4 flex items-center gap-2">
+                                <span
+                                  className="rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-[#07070A]"
+                                  style={{ backgroundColor: person.accentColor }}
+                                >
+                                  {issue}
+                                </span>
+                                <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/55 px-3 py-1 text-[11px] font-medium text-[#F5D08A] backdrop-blur-md">
+                                  <CalendarHeart className="h-3 w-3" />
+                                  {person.birthDate}
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Right: Dedicated Obsidian Editorial Story Panel */}
+                            <motion.div
+                              initial={{ opacity: 0, x: 16 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ duration: 0.4, delay: 0.1 }}
+                              className="col-span-7 flex flex-col justify-between p-7 xl:p-8"
+                            >
+                              <div>
+                                <p
+                                  className="text-[11px] font-semibold uppercase tracking-[0.22em]"
+                                  style={{ color: person.accentColor }}
+                                >
+                                  {person.role}
+                                </p>
+                                <h3 className="mt-2 font-editorial text-4xl font-semibold leading-tight text-[#F8F5F0]">
+                                  {person.name}
+                                </h3>
+                                <p className="mt-3 text-sm leading-relaxed text-[#F8F5F0]/80">
+                                  {person.shortIntro}
+                                </p>
+
+                                <blockquote
+                                  className="mt-5 rounded-xl border-l-2 bg-white/[0.04] px-4 py-3.5"
+                                  style={{ borderColor: person.accentColor }}
+                                >
+                                  <p
+                                    className="text-[10px] font-semibold uppercase tracking-[0.2em]"
+                                    style={{ color: person.accentColor }}
+                                  >
+                                    Lời chúc tuổi mới
+                                  </p>
+                                  <p className="mt-1.5 font-editorial text-lg italic leading-relaxed text-[#FFF7DF]">
+                                    “{person.personalWish}”
+                                  </p>
+                                </blockquote>
+
+                                <p className="mt-4 font-editorial text-sm italic text-[#F8F5F0]/60">
+                                  — “{person.quote}”
+                                </p>
+                              </div>
+
+                              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-5">
+                                <button
+                                  type="button"
+                                  onClick={(e) =>
+                                    handleCheer(e, person.id, person.accentColor)
+                                  }
+                                  className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#07070A] shadow-lg transition-transform hover:scale-105 active:scale-95"
+                                  style={{ backgroundColor: person.accentColor }}
+                                >
+                                  <Heart
+                                    className={`h-3.5 w-3.5 ${
+                                      cheeredIds.includes(person.id)
+                                        ? 'fill-[#07070A]'
+                                        : ''
+                                    }`}
+                                  />
+                                  <span>
+                                    Chúc mừng ({cheers[person.id] || 0})
+                                  </span>
+                                </button>
+
+                                <span className="text-[11px] tracking-[0.18em] text-[#F8F5F0]/45 uppercase">
+                                  {issue} / 04
+                                </span>
+                              </div>
+                            </motion.div>
+                          </div>
                         )}
                       </motion.div>
                     );
