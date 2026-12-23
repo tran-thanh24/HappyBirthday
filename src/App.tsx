@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { EnvelopeReveal } from './components/EnvelopeReveal';
-import { SoireeHero } from './components/SoireeHero';
-import { BloomingBouquet } from './components/BloomingBouquet';
-import { CompactInviteRsvp } from './components/CompactInviteRsvp';
+import { GalaOpening } from './components/GalaOpening';
+import { PremiereHero } from './components/PremiereHero';
+import { BloomStage } from './components/BloomStage';
+import { GoldenTicket } from './components/GoldenTicket';
 import { MusicControl } from './components/MusicControl';
 import { PetalFall } from './components/PetalFall';
 import { eventConfig } from './config/event.config';
@@ -30,23 +30,23 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#FFF5F7] text-[#1E1028]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#07070A] text-[#F8F5F0]">
       <AnimatePresence>
-        {!opened && <EnvelopeReveal onOpened={handleOpened} />}
+        {!opened && <GalaOpening onOpened={handleOpened} />}
       </AnimatePresence>
 
       <main>
-        <SoireeHero ready={opened} />
-        <BloomingBouquet />
-        <CompactInviteRsvp />
+        <PremiereHero ready={opened} />
+        <BloomStage />
+        <GoldenTicket />
       </main>
 
-      {/* Vibrant Sunset Footer */}
-      <footer className="velvet-backdrop flex flex-col items-center justify-between gap-2 border-t border-white/20 px-6 pt-7 pb-20 text-center text-xs text-[#FEF08A] sm:flex-row sm:px-10 sm:py-7">
-        <p className="font-semibold tracking-[0.22em] uppercase">
+      {/* Minimal Obsidian Gala Footer */}
+      <footer className="flex flex-col items-center justify-between gap-2 border-t border-white/10 bg-[#07070A] px-6 pt-7 pb-20 text-center text-xs text-[#F5D08A]/75 sm:flex-row sm:px-10 sm:py-7">
+        <p className="font-medium tracking-[0.24em] uppercase">
           {eventConfig.eventName} · {eventConfig.tagline}
         </p>
-        <p className="text-[11px] font-medium tracking-[0.16em] text-white/80 uppercase">
+        <p className="text-[11px] tracking-[0.18em] text-[#F8F5F0]/45 uppercase">
           {eventConfig.companyName}
         </p>
       </footer>

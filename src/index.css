@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-party-pink: #EC4899;
-  --color-party-magenta: #BE185D;
-  --color-party-orange: #F97316;
-  --color-party-violet: #7C3AED;
-  --color-party-gold: #FACC15;
-  --color-cream: #FFF5F7;
-  --color-ink: #1E1028;
+  --color-obsidian: #07070A;
+  --color-obsidian-card: #111116;
+  --color-gold: #F5D08A;
+  --color-gold-deep: #C8923B;
+  --color-ruby: #FF2E63;
+  --color-pearl: #F8F5F0;
 
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
@@ -16,8 +15,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    background-color: var(--color-obsidian);
+    color: var(--color-pearl);
     overflow-x: hidden;
   }
 
@@ -33,43 +32,42 @@
   }
 }
 
-/* Bright joyful blush-peach sunlit surface */
-.paper-texture {
-  background: linear-gradient(180deg, #FFF5F7 0%, #FFF7ED 55%, #FDF2F8 100%);
-}
-
-/* Ultra-vibrant Electric Sunset Party Backdrop (Magenta -> Violet -> Tangerine Glow) */
-.velvet-backdrop {
+/* Cinematic Obsidian Stage with Liquid Gold & Electric Ruby light beams */
+.obsidian-stage {
   background:
-    radial-gradient(circle at 14% 18%, rgba(250, 204, 21, 0.42) 0%, transparent 42%),
-    radial-gradient(circle at 86% 22%, rgba(249, 115, 22, 0.55) 0%, transparent 45%),
-    radial-gradient(circle at 78% 84%, rgba(236, 72, 153, 0.55) 0%, transparent 48%),
-    radial-gradient(circle at 20% 82%, rgba(124, 58, 237, 0.65) 0%, transparent 50%),
-    linear-gradient(135deg, #4C1D95 0%, #9D174D 48%, #EA580C 100%);
+    radial-gradient(ellipse 65% 45% at 20% 18%, rgba(255, 46, 99, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 48% at 82% 78%, rgba(245, 208, 138, 0.16) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, #14121B 0%, #07070A 72%);
 }
 
-/* Luminous Yellow-Peach-White gradient text for maximum pop */
-.text-gold-gradient {
-  background: linear-gradient(120deg, #FEF08A 0%, #FDE047 40%, #FDBA74 75%, #FFFFFF 100%);
+/* Liquid Champagne Gold metallic text */
+.text-liquid-gold {
+  background: linear-gradient(125deg, #FFF7DF 0%, #F5D08A 35%, #D49B42 65%, #FFF2CC 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* 3D perspective utilities (with iOS Safari prefixes) */
-.perspective-1400 {
-  perspective: 1400px;
-  -webkit-perspective: 1400px;
+/* Subtle luxury glass surface */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(245, 208, 138, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
-.preserve-3d {
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
+/* Slow orbital rotation for the premiere emblem */
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+.animate-orbit {
+  animation: slow-orbit 26s linear infinite;
 }
 
 /* Equalizer bars for music toggle */
@@ -96,6 +94,7 @@
   html {
     scroll-behavior: auto;
   }
+  .animate-orbit,
   .animate-eq-1,
   .animate-eq-2,
   .animate-eq-3 {

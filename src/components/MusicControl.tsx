@@ -21,7 +21,7 @@ export const MusicControl: React.FC<MusicControlProps> = ({
           ? `Đang phát: ${eventConfig.audio.trackTitle} — Nhấn để tắt`
           : 'Bật nhạc nền'
       }
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border-2 border-[#FEF08A]/80 bg-gradient-to-r from-[#BE185D] to-[#EA580C] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_10px_28px_rgba(190,24,93,0.45)] backdrop-blur-md transition-transform duration-200 hover:scale-105 active:scale-95"
+      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#F5D08A]/55 bg-[#0D0D12]/90 px-4 py-2.5 text-xs font-medium text-[#F8F5F0] shadow-[0_12px_32px_rgba(0,0,0,0.65)] backdrop-blur-md transition-all duration-200 hover:border-[#FF2E63] hover:bg-[#171520] active:scale-95"
     >
       {isPlaying ? (
         <>
@@ -29,17 +29,17 @@ export const MusicControl: React.FC<MusicControlProps> = ({
             className="flex h-3.5 items-end gap-[2.5px]"
             aria-hidden="true"
           >
-            <span className="animate-eq-1 h-full w-[2.5px] origin-bottom rounded-full bg-[#FEF08A]" />
-            <span className="animate-eq-2 h-full w-[2.5px] origin-bottom rounded-full bg-[#FEF08A]" />
-            <span className="animate-eq-3 h-full w-[2.5px] origin-bottom rounded-full bg-[#FEF08A]" />
+            <span className="animate-eq-1 h-full w-[2.5px] origin-bottom rounded-full bg-[#F5D08A]" />
+            <span className="animate-eq-2 h-full w-[2.5px] origin-bottom rounded-full bg-[#FF2E63]" />
+            <span className="animate-eq-3 h-full w-[2.5px] origin-bottom rounded-full bg-[#F5D08A]" />
           </div>
-          <span className="hidden sm:inline">Nhạc nền</span>
-          <Volume2 className="h-3.5 w-3.5 text-[#FEF08A]" />
+          <span className="hidden sm:inline text-[#F5D08A]">Đang phát</span>
+          <Volume2 className="h-3.5 w-3.5 text-[#F5D08A]" />
         </>
       ) : (
         <>
-          <VolumeX className="h-3.5 w-3.5 text-[#FEF08A]" />
-          <span className="hidden sm:inline text-white">Bật nhạc</span>
+          <VolumeX className="h-3.5 w-3.5 text-[#F8F5F0]/65" />
+          <span className="hidden sm:inline text-[#F8F5F0]/80">Bật nhạc</span>
         </>
       )}
     </button>
