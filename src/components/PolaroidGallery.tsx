@@ -81,7 +81,7 @@ export const PolaroidGallery: React.FC = () => {
                     style={{ transform: 'translateZ(1px)' }}
                   >
                     <div
-                      className="relative flex-1 overflow-hidden rounded-lg"
+                      className="relative min-h-0 flex-1 overflow-hidden rounded-lg"
                       style={{
                         background: person.portraitUrl
                           ? '#2A0913'
@@ -92,8 +92,8 @@ export const PolaroidGallery: React.FC = () => {
                         <img
                           src={person.portraitUrl}
                           alt={`Chân dung ${person.name}`}
-                          loading="lazy"
-                          className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                          decoding="async"
+                          className="block h-full w-full object-cover object-top transition-transform duration-700 hover:scale-105"
                         />
                       ) : (
                         <div className="flex h-full w-full flex-col items-center justify-center px-5 pt-6 text-center">
