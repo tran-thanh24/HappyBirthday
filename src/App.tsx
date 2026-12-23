@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { EnvelopeReveal } from './components/EnvelopeReveal';
 import { SoireeHero } from './components/SoireeHero';
-import { SpotlightStage } from './components/SpotlightStage';
+import { BloomingBouquet } from './components/BloomingBouquet';
 import { CompactInviteRsvp } from './components/CompactInviteRsvp';
 import { MusicControl } from './components/MusicControl';
 import { PetalFall } from './components/PetalFall';
@@ -30,23 +30,23 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#FFF9F2] text-[#112A22]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#FFF5F7] text-[#1E1028]">
       <AnimatePresence>
         {!opened && <EnvelopeReveal onOpened={handleOpened} />}
       </AnimatePresence>
 
       <main>
         <SoireeHero ready={opened} />
-        <SpotlightStage />
+        <BloomingBouquet />
         <CompactInviteRsvp />
       </main>
 
-      {/* Vibrant Emerald Footer */}
-      <footer className="velvet-backdrop flex flex-col items-center justify-between gap-2 border-t border-[#FACC15]/20 px-6 pt-7 pb-20 text-center text-xs text-[#FEF08A]/85 sm:flex-row sm:px-10 sm:py-7">
-        <p className="font-medium tracking-[0.22em] uppercase">
+      {/* Vibrant Sunset Footer */}
+      <footer className="velvet-backdrop flex flex-col items-center justify-between gap-2 border-t border-white/20 px-6 pt-7 pb-20 text-center text-xs text-[#FEF08A] sm:flex-row sm:px-10 sm:py-7">
+        <p className="font-semibold tracking-[0.22em] uppercase">
           {eventConfig.eventName} · {eventConfig.tagline}
         </p>
-        <p className="text-[11px] tracking-[0.16em] text-[#FFF9F2]/65 uppercase">
+        <p className="text-[11px] font-medium tracking-[0.16em] text-white/80 uppercase">
           {eventConfig.companyName}
         </p>
       </footer>

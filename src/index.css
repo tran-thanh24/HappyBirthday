@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-emerald-deep: #053B2E;
-  --color-emerald-rich: #064E3B;
-  --color-coral: #FF5E3A;
-  --color-coral-soft: #FF8566;
-  --color-sunburst: #FACC15;
-  --color-cream: #FFF9F2;
-  --color-cream-warm: #FFF1E0;
-  --color-ink: #112A22;
+  --color-party-pink: #EC4899;
+  --color-party-magenta: #BE185D;
+  --color-party-orange: #F97316;
+  --color-party-violet: #7C3AED;
+  --color-party-gold: #FACC15;
+  --color-cream: #FFF5F7;
+  --color-ink: #1E1028;
 
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
@@ -34,27 +33,24 @@
   }
 }
 
-/* Fresh sunlit warm surface with subtle celebratory dots */
+/* Bright joyful blush-peach sunlit surface */
 .paper-texture {
-  background-color: #FFF9F2;
-  background-image:
-    radial-gradient(rgba(6, 78, 59, 0.045) 1px, transparent 0),
-    radial-gradient(rgba(255, 94, 58, 0.05) 1px, transparent 0);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFF7ED 55%, #FDF2F8 100%);
 }
 
-/* Vibrant Emerald & Sunset Party backdrop */
+/* Ultra-vibrant Electric Sunset Party Backdrop (Magenta -> Violet -> Tangerine Glow) */
 .velvet-backdrop {
   background:
-    radial-gradient(circle at 18% 20%, rgba(255, 94, 58, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 82% 78%, rgba(250, 204, 21, 0.2) 0%, transparent 48%),
-    radial-gradient(circle at 50% 35%, rgba(16, 122, 92, 0.42) 0%, rgba(5, 59, 46, 0.96) 62%, #03261E 100%);
+    radial-gradient(circle at 14% 18%, rgba(250, 204, 21, 0.42) 0%, transparent 42%),
+    radial-gradient(circle at 86% 22%, rgba(249, 115, 22, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 78% 84%, rgba(236, 72, 153, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 20% 82%, rgba(124, 58, 237, 0.65) 0%, transparent 50%),
+    linear-gradient(135deg, #4C1D95 0%, #9D174D 48%, #EA580C 100%);
 }
 
-/* Bold Sunset Coral-Gold gradient text */
+/* Luminous Yellow-Peach-White gradient text for maximum pop */
 .text-gold-gradient {
-  background: linear-gradient(125deg, #FEF08A 0%, #FACC15 35%, #FF8A5B 72%, #FF5E3A 100%);
+  background: linear-gradient(120deg, #FEF08A 0%, #FDE047 40%, #FDBA74 75%, #FFFFFF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -74,28 +70,6 @@
 .backface-hidden {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-}
-
-/* Soft floating light dust */
-@keyframes float-dust {
-  0% {
-    transform: translateY(0px) translateX(0px);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.75;
-  }
-  80% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateY(-90px) translateX(14px);
-    opacity: 0;
-  }
-}
-
-.animate-dust {
-  animation: float-dust var(--dust-duration, 7s) ease-in-out var(--dust-delay, 0s) infinite;
 }
 
 /* Equalizer bars for music toggle */
@@ -122,7 +96,6 @@
   html {
     scroll-behavior: auto;
   }
-  .animate-dust,
   .animate-eq-1,
   .animate-eq-2,
   .animate-eq-3 {
