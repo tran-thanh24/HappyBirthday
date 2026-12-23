@@ -83,7 +83,7 @@ export const eventConfig: EventConfig = {
         'Chúc Công Thành bước sang tuổi mới nhiều sức khỏe, bứt phá trong công việc, mọi dự án đều hanh thông và luôn giữ nguồn năng lượng tích cực.',
       candleWish:
         'Chúc tuổi mới thật nhiều trải nghiệm đáng nhớ, công việc thuận lợi và mọi dự định đều thành công rực rỡ.',
-      portraitUrl: '', // Thêm đường dẫn ảnh chân dung vào /public/images/ khi có
+      portraitUrl: `${BASE_URL}images/celebrant-1.jpg`,
       accentColor: '#7A2237',
       accentSoft: '#F4E5E8',
       monogram: 'CT',
@@ -101,7 +101,7 @@ export const eventConfig: EventConfig = {
         'Chúc An Ngân một tuổi mới thật bình an, rạng rỡ, công việc suôn sẻ và luôn tràn ngập niềm vui bên gia đình cùng đồng nghiệp.',
       candleWish:
         'Mong tuổi mới mang đến thật nhiều dịu dàng, sức khỏe dồi dào và những khoảnh khắc hạnh phúc trọn vẹn.',
-      portraitUrl: '', // Thêm đường dẫn ảnh chân dung vào /public/images/ khi có
+      portraitUrl: `${BASE_URL}images/celebrant-2.jpg`,
       accentColor: '#9E3A4E',
       accentSoft: '#F6E6E9',
       monogram: 'AN',
@@ -119,7 +119,7 @@ export const eventConfig: EventConfig = {
         'Chúc chị Hương Giang tuổi mới thật nhiều sức khỏe, gia đình hạnh phúc viên mãn, công việc thuận buồm xuôi gió và mãi tươi trẻ.',
       candleWish:
         'Chúc năm mới bình an, mọi con số đều tròn đầy và mỗi ngày trôi qua đều nhẹ nhàng, vui vẻ.',
-      portraitUrl: '', // Thêm đường dẫn ảnh chân dung vào /public/images/ khi có
+      portraitUrl: `${BASE_URL}images/celebrant-3.jpg`,
       accentColor: '#B8727E',
       accentSoft: '#F8ECEE',
       monogram: 'HG',
@@ -137,7 +137,7 @@ export const eventConfig: EventConfig = {
         'Chúc Tuấn Minh tuổi mới thật nhiều bứt phá, tư duy ngày càng sắc bén, chinh phục thêm nhiều cột mốc mới và luôn vui vẻ, nhiệt huyết.',
       candleWish:
         'Chúc cho chặng đường tuổi mới rực rỡ, nhiều cơ hội lớn và luôn giữ lửa đam mê trong công việc.',
-      portraitUrl: '', // Thêm đường dẫn ảnh chân dung vào /public/images/ khi có
+      portraitUrl: `${BASE_URL}images/celebrant-4.jpg`,
       accentColor: '#B58B52',
       accentSoft: '#F7EFE2',
       monogram: 'TM',
