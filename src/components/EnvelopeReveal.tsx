@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import confetti from 'canvas-confetti';
 import { Volume2, VolumeX } from 'lucide-react';
 import { eventConfig } from '../config/event.config';
 import { soundEngine } from '../utils/audio';
@@ -30,13 +31,51 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpened }) => {
 
     setStage('opening');
 
+    // Refined luxury champagne & rose-gold fireworks bursts
+    const colors = ['#F3DFBE', '#D4B07A', '#C68A94', '#FAF6F0', '#8A233C'];
+    window.setTimeout(() => {
+      confetti({
+        particleCount: 45,
+        angle: 65,
+        spread: 55,
+        origin: { x: 0.15, y: 0.65 },
+        colors,
+        gravity: 0.72,
+        scalar: 0.9,
+        ticks: 220,
+      });
+      confetti({
+        particleCount: 45,
+        angle: 115,
+        spread: 55,
+        origin: { x: 0.85, y: 0.65 },
+        colors,
+        gravity: 0.72,
+        scalar: 0.9,
+        ticks: 220,
+      });
+    }, 320);
+
+    window.setTimeout(() => {
+      confetti({
+        particleCount: 55,
+        spread: 110,
+        startVelocity: 32,
+        origin: { x: 0.5, y: 0.42 },
+        colors,
+        gravity: 0.65,
+        scalar: 0.85,
+        ticks: 240,
+      });
+    }, 780);
+
     window.setTimeout(() => {
       setStage('fading');
-    }, 950);
+    }, 1050);
 
     window.setTimeout(() => {
       onOpened(musicStarted);
-    }, 1650);
+    }, 1750);
   };
 
   const isOpening = stage === 'opening' || stage === 'fading';

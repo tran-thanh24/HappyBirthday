@@ -100,7 +100,7 @@ export const SoireeHero: React.FC<SoireeHeroProps> = ({ ready }) => {
         </nav>
 
         <span className="text-[10px] tracking-[0.18em] text-[#E8CFA6] sm:text-[11px] sm:tracking-[0.22em]">
-          16 · 01 · 2027
+          15 · 01 · 2027
         </span>
       </header>
 

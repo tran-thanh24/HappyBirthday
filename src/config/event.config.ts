@@ -31,7 +31,7 @@ export const eventConfig: EventConfig = {
     guestGroup: 'BẠN VÀ TOÀN THỂ ĐỒNG NGHIỆP',
     message:
       'Đến tham dự buổi tiệc sinh nhật và cùng chúng tôi tạo nên những khoảnh khắc đáng nhớ.',
-    dateDisplay: 'Thứ Bảy, ngày 16 tháng 01 năm 2027',
+    dateDisplay: 'Thứ Sáu, ngày 15 tháng 01 năm 2027',
     timeDisplay: '18:00 – 23:00',
     venueName: 'Đang cập nhật',
     venueAddress: 'Địa điểm cụ thể sẽ được thông báo sớm tới mọi người',
@@ -46,8 +46,8 @@ export const eventConfig: EventConfig = {
   },
 
   dateTime: {
-    startIso: '2027-01-16T18:00:00+07:00',
-    endIso: '2027-01-16T23:00:00+07:00',
+    startIso: '2027-01-15T18:00:00+07:00',
+    endIso: '2027-01-15T23:00:00+07:00',
     timezone: 'Asia/Ho_Chi_Minh',
     startedMessage: 'Bữa tiệc đã bắt đầu!',
   },

@@ -5,6 +5,7 @@ import { SoireeHero } from './components/SoireeHero';
 import { PolaroidGallery } from './components/PolaroidGallery';
 import { CompactInviteRsvp } from './components/CompactInviteRsvp';
 import { MusicControl } from './components/MusicControl';
+import { PetalFall } from './components/PetalFall';
 import { eventConfig } from './config/event.config';
 import { soundEngine } from './utils/audio';
 
@@ -51,7 +52,10 @@ export function App() {
       </footer>
 
       {opened && (
-        <MusicControl isPlaying={musicPlaying} onToggle={handleToggleMusic} />
+        <>
+          <PetalFall />
+          <MusicControl isPlaying={musicPlaying} onToggle={handleToggleMusic} />
+        </>
       )}
     </div>
   );
