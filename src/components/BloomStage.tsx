@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Heart, Sparkles, RotateCcw, CalendarHeart } from 'lucide-react';
+import { Heart, Sparkles, RotateCcw, CalendarHeart, Crown } from 'lucide-react';
 import { eventConfig } from '../config/event.config';
 import { soundEngine } from '../utils/audio';
 
-const OUTER_PETALS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
-const INNER_PETALS = [15, 75, 135, 195, 255, 315];
+const PRINCE_IDS = new Set(['cong-thanh', 'tuan-minh']);
+
+function getRoyalTitle(id: string): string {
+  return PRINCE_IDS.has(id) ? 'Hoàng Tử' : 'Công Chúa';
+}
 
 export const BloomStage: React.FC = () => {
   const celebrants = eventConfig.celebrants;
@@ -83,24 +86,25 @@ export const BloomStage: React.FC = () => {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65 }}
         >
-          <span className="inline-block rounded-full bg-[#FCE7F3] px-4 py-1 text-[10px] font-bold uppercase tracking-[0.3em] text-[#BE185D]">
-            The Luminous Bloom · 04 Nhân Vật
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE7F3] px-4 py-1 text-[10px] font-bold uppercase tracking-[0.26em] text-[#BE185D]">
+            <Crown className="h-3.5 w-3.5 text-[#EC4899]" />
+            2 Hoàng Tử · 2 Công Chúa · Tháng 01
           </span>
           <h2 className="mt-3 font-editorial text-4xl font-bold text-[#13302A] sm:text-6xl">
             {bloomed ? (
               <>
-                Bốn Gương Mặt <span className="text-liquid-gold">Tỏa Sáng</span>
+                Hai Hoàng Tử &amp; <span className="text-liquid-gold">Hai Công Chúa</span>
               </>
             ) : (
               <>
-                Đóa Hoa <span className="text-liquid-gold">Hồng Mint Rực Rỡ</span>
+                Đóa Hoa Hồng <span className="text-liquid-gold">Tháng Giêng</span>
               </>
             )}
           </h2>
           <p className="mt-3 text-sm text-[#4A6860] sm:text-base">
             {bloomed
-              ? 'Chạm vào từng dải chân dung để mở rộng câu chuyện và gửi lời chúc riêng tới mỗi nhân vật.'
-              : 'Chạm vào đóa hoa pha lê hồng–mint để khai hoa và mở màn xuất hiện của bốn nhân vật chính tháng 01.'}
+              ? 'Chạm vào từng nhân vật để đọc câu chuyện và gửi lời chúc riêng tới 2 Hoàng Tử & 2 Công Chúa của tháng 01.'
+              : 'Chạm vào đóa hoa hồng để hoa bung nở, mở màn giới thiệu 2 Hoàng Tử và 2 Công Chúa của bữa tiệc.'}
           </p>
         </motion.div>
 
@@ -134,66 +138,112 @@ export const BloomStage: React.FC = () => {
                     transition={{ duration: 3.2, repeat: Infinity }}
                   />
 
-                  {/* Sculptural Translucent Blush & Mint Crystal Petals SVG */}
+                  {/* Sculpted Layered Blush Rose + Fresh Mint Rose Leaves SVG */}
                   <motion.svg
                     viewBox="0 0 320 320"
-                    className="relative z-10 h-full w-full drop-shadow-[0_16px_30px_rgba(236,72,153,0.18)]"
-                    whileHover={{ scale: 1.05, rotate: 8 }}
+                    className="relative z-10 h-full w-full drop-shadow-[0_18px_32px_rgba(236,72,153,0.22)]"
+                    whileHover={{ scale: 1.05, rotate: 4 }}
                     transition={{ duration: 0.6 }}
                   >
                     <defs>
-                      <linearGradient id="crystalMint" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#34D399" stopOpacity="0.6" />
-                        <stop offset="65%" stopColor="#A7F3D0" stopOpacity="0.45" />
-                        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.2" />
+                      <linearGradient id="roseLeafMint" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#34D399" />
+                        <stop offset="100%" stopColor="#059669" />
                       </linearGradient>
-                      <linearGradient id="crystalRose" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#EC4899" stopOpacity="0.72" />
-                        <stop offset="70%" stopColor="#F9A8D4" stopOpacity="0.55" />
-                        <stop offset="100%" stopColor="#FFF5F9" stopOpacity="0.3" />
-                      </linearGradient>
+                      <radialGradient id="roseOuter" cx="45%" cy="35%" r="65%">
+                        <stop offset="0%" stopColor="#FBCFE8" />
+                        <stop offset="65%" stopColor="#F472B6" />
+                        <stop offset="100%" stopColor="#DB2777" />
+                      </radialGradient>
+                      <radialGradient id="roseMid" cx="40%" cy="30%" r="70%">
+                        <stop offset="0%" stopColor="#FFF0F6" />
+                        <stop offset="55%" stopColor="#F9A8D4" />
+                        <stop offset="100%" stopColor="#EC4899" />
+                      </radialGradient>
+                      <radialGradient id="roseHeart" cx="45%" cy="40%" r="60%">
+                        <stop offset="0%" stopColor="#FFF5F9" />
+                        <stop offset="50%" stopColor="#F472B6" />
+                        <stop offset="100%" stopColor="#BE185D" />
+                      </radialGradient>
                     </defs>
 
-                    {/* Outer 12 Mint Crystal Petals */}
-                    {OUTER_PETALS.map((deg) => (
+                    {/* 4 Fresh Mint Rose Leaves behind the bloom */}
+                    <path
+                      d="M160 160 C110 120 68 84 48 92 C58 134 98 168 160 160 Z"
+                      fill="url(#roseLeafMint)"
+                      fillOpacity="0.88"
+                    />
+                    <path
+                      d="M160 160 C210 120 252 84 272 92 C262 134 222 168 160 160 Z"
+                      fill="url(#roseLeafMint)"
+                      fillOpacity="0.82"
+                    />
+                    <path
+                      d="M160 160 C114 202 74 238 82 262 C122 252 154 214 160 160 Z"
+                      fill="url(#roseLeafMint)"
+                      fillOpacity="0.8"
+                    />
+                    <path
+                      d="M160 160 C206 202 246 238 238 262 C198 252 166 214 160 160 Z"
+                      fill="url(#roseLeafMint)"
+                      fillOpacity="0.86"
+                    />
+
+                    {/* Outer 5 Broad Overlapping Rose Petals */}
+                    {[0, 72, 144, 216, 288].map((deg) => (
                       <path
-                        key={deg}
-                        d="M160 22 C188 68 192 118 160 158 C128 118 132 68 160 22 Z"
+                        key={`outer-${deg}`}
+                        d="M160 160 C108 138 92 78 132 52 C152 39 178 42 194 56 C228 86 212 142 160 160 Z"
                         transform={`rotate(${deg} 160 160)`}
-                        fill="url(#crystalMint)"
-                        stroke="#10B981"
-                        strokeOpacity="0.55"
-                        strokeWidth="1"
+                        fill="url(#roseOuter)"
+                        stroke="#FFF5F9"
+                        strokeOpacity="0.7"
+                        strokeWidth="1.2"
                       />
                     ))}
 
-                    {/* Inner 6 Blush Rose Crystal Petals */}
-                    {INNER_PETALS.map((deg) => (
+                    {/* Middle 5 Sculpted Rose Petals (offset 36deg) */}
+                    {[36, 108, 180, 252, 324].map((deg) => (
                       <path
-                        key={deg}
-                        d="M160 56 C184 92 184 128 160 158 C136 128 136 92 160 56 Z"
+                        key={`mid-${deg}`}
+                        d="M160 160 C122 144 110 98 140 78 C156 68 176 70 188 82 C212 104 198 146 160 160 Z"
                         transform={`rotate(${deg} 160 160)`}
-                        fill="url(#crystalRose)"
-                        stroke="#DB2777"
-                        strokeOpacity="0.65"
+                        fill="url(#roseMid)"
+                        stroke="#FFFFFF"
+                        strokeOpacity="0.82"
+                        strokeWidth="1.2"
+                      />
+                    ))}
+
+                    {/* Inner 4 Cupped Rose Heart Petals */}
+                    {[15, 105, 195, 285].map((deg) => (
+                      <path
+                        key={`inner-${deg}`}
+                        d="M160 160 C134 148 128 116 148 102 C160 94 174 96 182 106 C196 122 186 150 160 160 Z"
+                        transform={`rotate(${deg} 160 160)`}
+                        fill="url(#roseHeart)"
+                        stroke="#FFF5F9"
+                        strokeOpacity="0.85"
                         strokeWidth="1.1"
                       />
                     ))}
 
-                    {/* Center Pearl Jewel Core */}
+                    {/* Center Pearl Medallion inside the Rose */}
                     <circle
                       cx="160"
                       cy="160"
-                      r="38"
+                      r="34"
                       fill="#FFFFFF"
+                      fillOpacity="0.94"
                       stroke="#EC4899"
-                      strokeWidth="1.6"
+                      strokeWidth="1.5"
                     />
                   </motion.svg>
 
-                  {/* Center Monogram */}
+                  {/* Center Crown + IV Monogram */}
                   <div className="pointer-events-none absolute z-20 flex flex-col items-center">
-                    <span className="text-liquid-gold font-editorial text-3xl font-bold tracking-[0.14em]">
+                    <Crown className="mb-0.5 h-4 w-4 text-[#EC4899]" />
+                    <span className="text-liquid-gold font-editorial text-2xl font-bold leading-none tracking-[0.14em]">
                       IV
                     </span>
                   </div>
@@ -278,12 +328,13 @@ export const BloomStage: React.FC = () => {
                                 decoding="async"
                                 className="h-full w-full object-cover object-center"
                               />
-                              <div className="absolute left-4 top-4 flex items-center gap-2">
+                              <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
                                 <span
-                                  className="rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-white shadow-sm"
+                                  className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-sm"
                                   style={{ backgroundColor: person.accentColor }}
                                 >
-                                  {issue}
+                                  <Crown className="h-3 w-3" />
+                                  {getRoyalTitle(person.id)}
                                 </span>
                                 <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#13302A] shadow-sm backdrop-blur-sm">
                                   <CalendarHeart
@@ -410,10 +461,11 @@ export const BloomStage: React.FC = () => {
                           className="h-full w-full object-cover object-center"
                         />
                         <span
-                          className="absolute left-3.5 top-3.5 rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-white shadow-sm"
+                          className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-sm"
                           style={{ backgroundColor: activePerson.accentColor }}
                         >
-                          0{activeIndex + 1} / 04
+                          <Crown className="h-3 w-3" />
+                          {getRoyalTitle(activePerson.id)}
                         </span>
                         <span className="absolute right-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#13302A] shadow-sm backdrop-blur-sm">
                           <CalendarHeart
