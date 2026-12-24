@@ -64,7 +64,7 @@ export const BloomStage: React.FC = () => {
   return (
     <section
       id="bloom"
-      className="relative overflow-hidden border-t border-[#EC4899]/15 bg-gradient-to-b from-[#FFFFFF] via-[#FFF5F9] to-[#ECFDF5] py-20 sm:py-28 px-4 sm:px-8 text-[#13302A]"
+      className="relative overflow-hidden border-t border-[#EC4899]/15 bg-gradient-to-b from-[#FFFFFF] via-[#FFF5F9] to-[#ECFDF5] py-16 sm:py-24 px-4 sm:px-8 text-[#13302A]"
     >
       {/* Dynamic Soft Pastel Mood Aura */}
       <motion.div
@@ -77,7 +77,7 @@ export const BloomStage: React.FC = () => {
         transition={{ duration: 0.7 }}
       />
 
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-5xl">
         {/* Editorial Header */}
         <motion.div
           className="mx-auto max-w-2xl text-center"
@@ -267,7 +267,7 @@ export const BloomStage: React.FC = () => {
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
                 {/* DESKTOP: 4 Expanding Strips (Expanded = 2-Column Unobstructed Portrait + Crisp White Story Panel) */}
-                <div className="hidden h-[500px] gap-3.5 lg:flex">
+                <div className="hidden h-[480px] gap-3.5 lg:flex">
                   {celebrants.map((person, idx) => {
                     const isActive = idx === activeIndex;
                     const issue = `0${idx + 1}`;

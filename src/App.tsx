@@ -4,6 +4,7 @@ import { GalaOpening } from './components/GalaOpening';
 import { PremiereHero } from './components/PremiereHero';
 import { BloomStage } from './components/BloomStage';
 import { GoldenTicket } from './components/GoldenTicket';
+import { ThankYouSection } from './components/ThankYouSection';
 import { MusicControl } from './components/MusicControl';
 import { PetalFall } from './components/PetalFall';
 import { eventConfig } from './config/event.config';
@@ -39,6 +40,7 @@ export function App() {
         <PremiereHero ready={opened} />
         <BloomStage />
         <GoldenTicket />
+        <ThankYouSection />
       </main>
 
       {/* Fresh Blush-Mint Footer */}

@@ -28,9 +28,9 @@ export const eventConfig: EventConfig = {
 
   invitation: {
     salutation: 'Trân trọng kính mời',
-    guestGroup: 'BẠN VÀ TOÀN THỂ ĐỒNG NGHIỆP',
+    guestGroup: 'QUÝ ANH CHỊ VÀ TOÀN THỂ ĐỒNG NGHIỆP',
     message:
-      'Đến tham dự buổi tiệc sinh nhật và cùng chúng tôi tạo nên những khoảnh khắc đáng nhớ.',
+      'Tháng Giêng lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của bốn thành viên tháng 01 — Công Thành, An Ngân, Hương Giang và Tuấn Minh — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
     dateDisplay: 'Thứ Sáu, ngày 15 tháng 01 năm 2027',
     timeDisplay: '18:00 – 23:00',
     venueName: 'Đang cập nhật',

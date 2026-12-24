@@ -78,7 +78,7 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
       </header>
 
       {/* Airy Editorial Centerpiece */}
-      <div className="relative z-10 mx-auto my-auto flex max-w-4xl flex-col items-center py-8 text-center sm:py-12">
+      <div className="relative z-10 mx-auto my-auto flex max-w-3xl flex-col items-center py-6 text-center sm:py-10">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
@@ -95,7 +95,7 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
           initial={{ opacity: 0, y: 22 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
           transition={{ duration: 0.85, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 font-editorial text-[54px] font-bold leading-[1.04] tracking-[0.04em] text-[#13302A] sm:mt-6 sm:text-8xl md:text-[6.25rem]"
+          className="mt-4 font-editorial text-[48px] font-bold leading-[1.06] tracking-[0.04em] text-[#13302A] sm:mt-5 sm:text-7xl md:text-[5.5rem]"
         >
           {eventConfig.eventName}
         </motion.h1>

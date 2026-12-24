@@ -40,10 +40,10 @@ export const GoldenTicket: React.FC = () => {
   return (
     <section
       id="ticket"
-      className="obsidian-stage relative border-t border-[#10B981]/15 py-20 sm:py-28 px-4 sm:px-8 text-[#13302A]"
+      className="obsidian-stage relative border-t border-[#10B981]/15 py-16 sm:py-24 px-4 sm:px-8 text-[#13302A]"
     >
       <motion.div
-        className="mx-auto max-w-4xl"
+        className="mx-auto max-w-5xl"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -71,17 +71,17 @@ export const GoldenTicket: React.FC = () => {
                 </span>
               </div>
 
-              <h2 className="text-liquid-gold mt-4 py-1 font-editorial text-3xl font-bold leading-[1.2] tracking-[0.06em] sm:text-4xl">
+              <h2 className="text-liquid-gold mt-3.5 py-1 font-editorial text-2xl font-bold leading-[1.24] tracking-[0.04em] sm:text-4xl">
                 {invitation.guestGroup}
               </h2>
 
-              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#4A6860]">
+              <p className="mt-3 max-w-2xl text-sm leading-[1.75] text-[#3D5B53] sm:text-[15px]">
                 {invitation.message}
               </p>
 
               {/* Details Grid */}
-              <div className="mt-8 grid grid-cols-1 gap-4 border-y border-[#13302A]/10 py-6 sm:grid-cols-2 sm:gap-6">
-                <div className="flex items-start gap-3.5">
+              <div className="mt-7 grid grid-cols-1 gap-3.5 border-y border-[#13302A]/10 py-6 sm:grid-cols-2 sm:gap-4">
+                <div className="flex items-start gap-3.5 rounded-2xl bg-[#FFF7FA] p-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F3] text-[#DB2777]">
                     <Calendar className="h-4 w-4" />
                   </div>
@@ -95,7 +95,7 @@ export const GoldenTicket: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
+                <div className="flex items-start gap-3.5 rounded-2xl bg-[#F0FDF9] p-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#059669]">
                     <Clock className="h-4 w-4" />
                   </div>
@@ -112,7 +112,7 @@ export const GoldenTicket: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
+                <div className="flex items-start gap-3.5 rounded-2xl bg-[#FFFBF5] p-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF7ED] text-[#EA580C]">
                     <MapPin className="h-4 w-4" />
                   </div>
@@ -129,7 +129,7 @@ export const GoldenTicket: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
+                <div className="flex items-start gap-3.5 rounded-2xl bg-[#F5FAFF] p-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0F9FF] text-[#0284C7]">
                     <Shirt className="h-4 w-4" />
                   </div>
