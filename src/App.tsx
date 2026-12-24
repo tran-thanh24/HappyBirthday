@@ -30,7 +30,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#07070A] text-[#F8F5F0]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#FFF7FA] text-[#13302A]">
       <AnimatePresence>
         {!opened && <GalaOpening onOpened={handleOpened} />}
       </AnimatePresence>
@@ -41,12 +41,12 @@ export function App() {
         <GoldenTicket />
       </main>
 
-      {/* Minimal Obsidian Gala Footer */}
-      <footer className="flex flex-col items-center justify-between gap-2 border-t border-white/10 bg-[#07070A] px-6 pt-7 pb-20 text-center text-xs text-[#F5D08A]/75 sm:flex-row sm:px-10 sm:py-7">
-        <p className="font-medium tracking-[0.24em] uppercase">
+      {/* Fresh Blush-Mint Footer */}
+      <footer className="flex flex-col items-center justify-between gap-2 border-t border-[#EC4899]/15 bg-white/90 px-6 pt-7 pb-20 text-center text-xs text-[#047857] sm:flex-row sm:px-10 sm:py-7">
+        <p className="font-semibold tracking-[0.22em] uppercase">
           {eventConfig.eventName} · {eventConfig.tagline}
         </p>
-        <p className="text-[11px] tracking-[0.18em] text-[#F8F5F0]/45 uppercase">
+        <p className="text-[11px] font-medium tracking-[0.16em] text-[#BE185D]/80 uppercase">
           {eventConfig.companyName}
         </p>
       </footer>

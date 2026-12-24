@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #07070A;
-  --color-obsidian-card: #111116;
-  --color-gold: #F5D08A;
-  --color-gold-deep: #C8923B;
-  --color-ruby: #FF2E63;
-  --color-pearl: #F8F5F0;
+  --color-blush: #FCE7F3;
+  --color-blush-soft: #FFF5F8;
+  --color-rose: #EC4899;
+  --color-rose-deep: #BE185D;
+  --color-mint: #10B981;
+  --color-mint-soft: #D1FAE5;
+  --color-mint-deep: #047857;
+  --color-ink: #13302A;
 
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
@@ -15,8 +17,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-obsidian);
-    color: var(--color-pearl);
+    background-color: #FFF7FA;
+    color: var(--color-ink);
     overflow-x: hidden;
   }
 
@@ -32,31 +34,33 @@
   }
 }
 
-/* Cinematic Obsidian Stage with Liquid Gold & Electric Ruby light beams */
+/* Bright, fresh Blush Pink x Mint Green luminous backdrop */
 .obsidian-stage {
   background:
-    radial-gradient(ellipse 65% 45% at 20% 18%, rgba(255, 46, 99, 0.22) 0%, transparent 62%),
-    radial-gradient(ellipse 60% 48% at 82% 78%, rgba(245, 208, 138, 0.16) 0%, transparent 60%),
-    radial-gradient(circle at 50% 50%, #14121B 0%, #07070A 72%);
+    radial-gradient(ellipse 68% 52% at 15% 15%, rgba(244, 114, 182, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 86% 22%, rgba(52, 211, 153, 0.3) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 50% at 78% 85%, rgba(251, 207, 232, 0.55) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 48% at 18% 84%, rgba(167, 243, 208, 0.48) 0%, transparent 60%),
+    linear-gradient(155deg, #FFF5F9 0%, #FFFFFF 48%, #ECFDF5 100%);
 }
 
-/* Liquid Champagne Gold metallic text */
+/* Vibrant Rose-to-Mint editorial gradient text (high contrast on light bg) */
 .text-liquid-gold {
-  background: linear-gradient(125deg, #FFF7DF 0%, #F5D08A 35%, #D49B42 65%, #FFF2CC 100%);
+  background: linear-gradient(120deg, #DB2777 0%, #F43F5E 38%, #059669 85%, #10B981 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Subtle luxury glass surface */
+/* Frosted pearl glass surface */
 .glass-panel {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
-  border: 1px solid rgba(245, 208, 138, 0.22);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
+  border: 1px solid rgba(236, 72, 153, 0.22);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
-/* Slow orbital rotation for the premiere emblem */
+/* Slow orbital rotation for the opening emblem */
 @keyframes slow-orbit {
   from {
     transform: rotate(0deg);

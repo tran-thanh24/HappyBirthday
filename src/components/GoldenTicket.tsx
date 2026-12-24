@@ -40,7 +40,7 @@ export const GoldenTicket: React.FC = () => {
   return (
     <section
       id="ticket"
-      className="obsidian-stage relative border-t border-white/10 py-20 sm:py-28 px-4 sm:px-8 text-[#F8F5F0]"
+      className="obsidian-stage relative border-t border-[#10B981]/15 py-20 sm:py-28 px-4 sm:px-8 text-[#13302A]"
     >
       <motion.div
         className="mx-auto max-w-4xl"
@@ -49,95 +49,95 @@ export const GoldenTicket: React.FC = () => {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7 }}
       >
-        {/* Metallic Black & Liquid Gold VIP Gala Ticket */}
-        <div className="relative overflow-hidden rounded-3xl border border-[#F5D08A]/45 bg-gradient-to-br from-[#16151F] via-[#0E0D14] to-[#171219] shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
-          {/* Top Metallic Shimmer Line */}
-          <div className="h-1 w-full bg-gradient-to-r from-[#FF2E63] via-[#F5D08A] to-[#FF2E63]" />
+        {/* Bright Pearl White & Blush-Mint VIP Event Ticket */}
+        <div className="relative overflow-hidden rounded-3xl border border-[#F472B6]/35 bg-white shadow-[0_24px_70px_rgba(16,185,129,0.14)]">
+          {/* Top Blush-to-Mint Shimmer Bar */}
+          <div className="h-1.5 w-full bg-gradient-to-r from-[#EC4899] via-[#F9A8D4] to-[#10B981]" />
 
           {/* Physical Ticket Cutout Notches on Desktop */}
-          <span className="pointer-events-none absolute -left-3.5 top-1/2 hidden h-7 w-7 -translate-y-1/2 rounded-full border border-[#F5D08A]/35 bg-[#07070A] md:block" />
-          <span className="pointer-events-none absolute -right-3.5 top-1/2 hidden h-7 w-7 -translate-y-1/2 rounded-full border border-[#F5D08A]/35 bg-[#07070A] md:block" />
+          <span className="pointer-events-none absolute -left-3.5 top-1/2 hidden h-7 w-7 -translate-y-1/2 rounded-full border border-[#F472B6]/30 bg-[#FFF5F9] md:block" />
+          <span className="pointer-events-none absolute -right-3.5 top-1/2 hidden h-7 w-7 -translate-y-1/2 rounded-full border border-[#34D399]/35 bg-[#ECFDF5] md:block" />
 
           <div className="grid grid-cols-1 md:grid-cols-12">
             {/* Main Ticket Body */}
-            <div className="p-6 sm:p-10 md:col-span-9 md:border-r md:border-dashed md:border-[#F5D08A]/30">
+            <div className="p-6 sm:p-10 md:col-span-9 md:border-r md:border-dashed md:border-[#10B981]/30">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#FF2E63]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#BE185D]">
                   VIP Invitation · {invitation.salutation}
                 </span>
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#F5D08A]/40 bg-[#F5D08A]/12 px-3.5 py-1 text-[11px] font-medium tabular-nums text-[#F5D08A]">
-                  <Sparkles className="h-3 w-3 shrink-0" />
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#ECFDF5] px-3.5 py-1 text-[11px] font-bold tabular-nums text-[#047857] ring-1 ring-[#10B981]/30">
+                  <Sparkles className="h-3 w-3 shrink-0 text-[#10B981]" />
                   {countdownText}
                 </span>
               </div>
 
-              <h2 className="text-liquid-gold mt-4 py-1 font-editorial text-3xl font-semibold leading-[1.2] tracking-[0.06em] sm:text-4xl">
+              <h2 className="text-liquid-gold mt-4 py-1 font-editorial text-3xl font-bold leading-[1.2] tracking-[0.06em] sm:text-4xl">
                 {invitation.guestGroup}
               </h2>
 
-              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#F8F5F0]/75">
+              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#4A6860]">
                 {invitation.message}
               </p>
 
               {/* Details Grid */}
-              <div className="mt-8 grid grid-cols-1 gap-4 border-y border-white/10 py-6 sm:grid-cols-2 sm:gap-6">
+              <div className="mt-8 grid grid-cols-1 gap-4 border-y border-[#13302A]/10 py-6 sm:grid-cols-2 sm:gap-6">
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F5D08A]/30 bg-[#F5D08A]/10 text-[#F5D08A]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F3] text-[#DB2777]">
                     <Calendar className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F8F5F0]/50">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6B867E]">
                       Ngày tổ chức
                     </p>
-                    <p className="mt-1 font-editorial text-xl font-medium text-[#F8F5F0]">
+                    <p className="mt-1 font-editorial text-xl font-bold text-[#13302A]">
                       {invitation.dateDisplay}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF2E63]/35 bg-[#FF2E63]/12 text-[#FF2E63]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#059669]">
                     <Clock className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F8F5F0]/50">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6B867E]">
                       Thời gian
                     </p>
-                    <p className="mt-1 font-editorial text-xl font-medium text-[#F8F5F0]">
+                    <p className="mt-1 font-editorial text-xl font-bold text-[#13302A]">
                       {invitation.timeDisplay}
                     </p>
-                    <p className="text-xs text-[#F8F5F0]/55">
+                    <p className="text-xs text-[#5B756D]">
                       Múi giờ Việt Nam (GMT+7)
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C084FC]/35 bg-[#C084FC]/12 text-[#C084FC]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF7ED] text-[#EA580C]">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F8F5F0]/50">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6B867E]">
                       Địa điểm
                     </p>
-                    <p className="mt-1 font-editorial text-xl font-medium text-[#F8F5F0]">
+                    <p className="mt-1 font-editorial text-xl font-bold text-[#13302A]">
                       {invitation.venueName}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#F8F5F0]/60">
+                    <p className="mt-0.5 text-xs text-[#5B756D]">
                       {invitation.venueAddress}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/35 bg-[#38BDF8]/12 text-[#38BDF8]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0F9FF] text-[#0284C7]">
                     <Shirt className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F8F5F0]/50">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6B867E]">
                       Dress Code
                     </p>
-                    <p className="mt-1 text-xs font-medium text-[#F8F5F0]/90">
+                    <p className="mt-1 text-xs font-semibold text-[#13302A]">
                       {invitation.dressCode}
                     </p>
                     <div className="mt-2.5 flex items-center gap-2">
@@ -145,7 +145,7 @@ export const GoldenTicket: React.FC = () => {
                         <span
                           key={c.name}
                           title={c.name}
-                          className="h-4 w-4 rounded-full border border-white/30"
+                          className="h-5 w-5 rounded-full border border-[#13302A]/15 shadow-xs"
                           style={{ backgroundColor: c.hex }}
                         />
                       ))}
@@ -161,7 +161,7 @@ export const GoldenTicket: React.FC = () => {
                     href={invitation.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#F5D08A]/50 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#F5D08A] transition-colors hover:bg-[#F5D08A] hover:text-[#07070A] sm:w-auto"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#10B981] px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#047857] transition-colors hover:bg-[#10B981] hover:text-white sm:w-auto"
                   >
                     <Navigation className="h-3.5 w-3.5" />
                     Xem chỉ đường
@@ -172,19 +172,19 @@ export const GoldenTicket: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setCalendarOpen((v) => !v)}
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F5D08A] via-[#FDE68A] to-[#D49B42] px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#07070A] shadow-[0_0_28px_rgba(245,208,138,0.3)] transition-transform hover:scale-[1.02] sm:w-auto"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#EC4899] via-[#F472B6] to-[#10B981] px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_10px_25px_rgba(236,72,153,0.3)] transition-transform hover:scale-[1.02] sm:w-auto"
                   >
                     <CalendarPlus className="h-4 w-4" />
                     Thêm sự kiện vào lịch
                   </button>
                   {calendarOpen && (
-                    <div className="absolute bottom-full left-1/2 z-20 mb-2 w-52 -translate-x-1/2 overflow-hidden rounded-xl border border-[#F5D08A]/35 bg-[#14131B] shadow-2xl">
+                    <div className="absolute bottom-full left-1/2 z-20 mb-2 w-52 -translate-x-1/2 overflow-hidden rounded-xl border border-[#F472B6]/35 bg-white shadow-xl">
                       <a
                         href={getGoogleCalendarUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setCalendarOpen(false)}
-                        className="block px-4 py-3 text-xs font-medium text-[#F8F5F0] hover:bg-white/10"
+                        className="block px-4 py-3 text-xs font-medium text-[#13302A] hover:bg-[#FFF5F9]"
                       >
                         Google Calendar
                       </a>
@@ -194,7 +194,7 @@ export const GoldenTicket: React.FC = () => {
                           downloadIcsFile();
                           setCalendarOpen(false);
                         }}
-                        className="block w-full border-t border-white/10 px-4 py-3 text-left text-xs font-medium text-[#F8F5F0] hover:bg-white/10"
+                        className="block w-full border-t border-pink-100 px-4 py-3 text-left text-xs font-medium text-[#13302A] hover:bg-[#ECFDF5]"
                       >
                         Apple / Outlook (.ics)
                       </button>
@@ -204,37 +204,37 @@ export const GoldenTicket: React.FC = () => {
               </div>
             </div>
 
-            {/* Right VIP Ticket Stub */}
-            <div className="flex flex-row items-center justify-between border-t border-dashed border-[#F5D08A]/30 bg-black/30 px-6 py-5 md:col-span-3 md:flex-col md:justify-between md:border-t-0 md:py-10">
+            {/* Right Fresh Mint-Blush VIP Ticket Stub */}
+            <div className="flex flex-row items-center justify-between border-t border-dashed border-[#10B981]/30 bg-gradient-to-b from-[#FFF5F9] to-[#ECFDF5] px-6 py-5 md:col-span-3 md:flex-col md:justify-between md:border-t-0 md:py-10">
               <div className="text-left md:text-center">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#FF2E63]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#DB2777]">
                   Admit One
                 </p>
-                <p className="text-liquid-gold mt-1 font-editorial text-4xl font-semibold tracking-[0.15em]">
+                <p className="text-liquid-gold mt-1 font-editorial text-4xl font-bold tracking-[0.15em]">
                   IV
                 </p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.22em] text-[#F8F5F0]/60">
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#047857]">
                   15 · 01 · 2027
                 </p>
               </div>
 
-              {/* Minimalist Gold Decorative Barcode */}
+              {/* Minimalist Emerald Barcode */}
               <div className="flex flex-col items-end md:items-center">
                 <div
-                  className="flex h-10 items-stretch gap-[2.5px] opacity-70"
+                  className="flex h-10 items-stretch gap-[2.5px] opacity-80"
                   aria-hidden="true"
                 >
                   {[2, 1, 3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 2, 3, 1, 2].map(
                     (w, idx) => (
                       <span
                         key={idx}
-                        className="bg-[#F5D08A]"
+                        className={idx % 3 === 0 ? 'bg-[#EC4899]' : 'bg-[#059669]'}
                         style={{ width: `${w}px` }}
                       />
                     )
                   )}
                 </div>
-                <span className="mt-2 font-mono text-[9px] tracking-[0.26em] text-[#F5D08A]/65">
+                <span className="mt-2 font-mono text-[9px] font-semibold tracking-[0.24em] text-[#047857]">
                   FOU-2027-0115
                 </span>
               </div>

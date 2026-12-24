@@ -31,14 +31,14 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
 
     const rect = e.currentTarget.getBoundingClientRect();
     confetti({
-      particleCount: 40,
+      particleCount: 42,
       spread: 75,
       origin: {
         x: (rect.left + rect.width / 2) / window.innerWidth,
         y: (rect.top + rect.height / 2) / window.innerHeight,
       },
-      colors: ['#F5D08A', '#FF2E63', '#FFF7DF', '#C084FC'],
-      scalar: 0.85,
+      colors: ['#F472B6', '#34D399', '#FBBF24', '#EC4899', '#6EE7B7'],
+      scalar: 0.88,
     });
 
     if (!toasted) {
@@ -56,78 +56,68 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
   return (
     <section
       id="hero"
-      className="obsidian-stage relative flex min-h-[100dvh] flex-col justify-between overflow-hidden px-4 py-6 text-[#F8F5F0] sm:px-10 sm:py-9"
+      className="obsidian-stage relative flex min-h-[100dvh] flex-col justify-between overflow-hidden px-4 py-6 text-[#13302A] sm:px-10 sm:py-9"
     >
-      {/* Architectural Hairline Framing */}
-      <div className="pointer-events-none absolute inset-4 hidden border border-[#F5D08A]/10 sm:block sm:inset-7" />
-
-      {/* Dramatic Diagonal Light Beam */}
-      <div
-        className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[720px] -translate-x-1/2 opacity-40 blur-3xl"
-        style={{
-          background:
-            'conic-gradient(from 180deg at 50% 0%, transparent 120deg, rgba(245,208,138,0.22) 170deg, rgba(255,46,99,0.28) 200deg, transparent 245deg)',
-        }}
-      />
+      {/* Subtle Pastel Framing */}
+      <div className="pointer-events-none absolute inset-4 hidden rounded-3xl border border-[#EC4899]/15 sm:block sm:inset-7" />
 
       {/* Toast Pulse Ring */}
       <AnimatePresence>
         {pulseKey > 0 && (
           <motion.div
             key={pulseKey}
-            initial={{ opacity: 0.55, scale: 0.7 }}
+            initial={{ opacity: 0.6, scale: 0.7 }}
             animate={{ opacity: 0, scale: 1.6 }}
             transition={{ duration: 0.95, ease: 'easeOut' }}
-            className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F5D08A]/45"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#EC4899]/40"
           />
         )}
       </AnimatePresence>
 
-      {/* Top Premiere Navigation */}
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between border-b border-white/10 pb-4 sm:pb-5">
-        <div className="flex items-center gap-3">
-          <span className="text-liquid-gold font-editorial text-xl font-semibold tracking-[0.2em]">
+      {/* Top Bright Navigation */}
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between border-b border-[#13302A]/10 pb-4 sm:pb-5">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#EC4899] to-[#10B981] font-editorial text-sm font-bold text-white shadow-sm">
             IV
           </span>
-          <span className="h-3.5 w-px bg-[#F5D08A]/30" />
-          <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#F8F5F0]/80 sm:text-[11px]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#13302A]">
             {eventConfig.eventName}
           </span>
         </div>
 
-        <nav className="hidden items-center gap-8 text-[11px] uppercase tracking-[0.24em] text-[#F8F5F0]/70 sm:flex">
-          <a href="#bloom" className="transition-colors hover:text-[#F5D08A]">
+        <nav className="hidden items-center gap-8 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#35524B] sm:flex">
+          <a href="#bloom" className="transition-colors hover:text-[#EC4899]">
             Khai Hoa · 4 Nhân Vật
           </a>
-          <a href="#ticket" className="transition-colors hover:text-[#F5D08A]">
+          <a href="#ticket" className="transition-colors hover:text-[#059669]">
             Vé Mời VIP
           </a>
         </nav>
 
-        <span className="rounded-full border border-[#F5D08A]/35 bg-[#F5D08A]/10 px-3 py-1 text-[10px] font-medium tracking-[0.22em] text-[#F5D08A] sm:text-[11px]">
+        <span className="rounded-full border border-[#10B981]/35 bg-[#ECFDF5] px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-[#047857] sm:text-[11px]">
           15 · 01 · 2027
         </span>
       </header>
 
-      {/* Magazine Cover Centerpiece */}
+      {/* Airy Editorial Centerpiece */}
       <div className="relative z-10 mx-auto my-auto flex max-w-4xl flex-col items-center py-8 text-center sm:py-12">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-          transition={{ duration: 0.75, delay: 0.1 }}
-          className="inline-flex items-center gap-2 rounded-full border border-[#FF2E63]/45 bg-[#FF2E63]/12 px-4 py-1.5 backdrop-blur-sm"
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="inline-flex items-center gap-2 rounded-full border border-[#F472B6]/40 bg-white/85 px-4 py-1.5 shadow-xs backdrop-blur-sm"
         >
-          <Sparkles className="h-3.5 w-3.5 text-[#FF2E63]" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#F5D08A] sm:text-[11px]">
-            Birthday Gala Edition · 01.2027
+          <Sparkles className="h-3.5 w-3.5 text-[#EC4899]" />
+          <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#047857] sm:text-[11px]">
+            Birthday Party Edition · Tháng 01
           </span>
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 font-editorial text-[54px] font-normal leading-[1.02] tracking-[0.06em] text-[#F8F5F0] sm:mt-6 sm:text-8xl md:text-[6.5rem]"
+          initial={{ opacity: 0, y: 22 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+          transition={{ duration: 0.85, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-5 font-editorial text-[54px] font-bold leading-[1.04] tracking-[0.04em] text-[#13302A] sm:mt-6 sm:text-8xl md:text-[6.25rem]"
         >
           {eventConfig.eventName}
         </motion.h1>
@@ -135,8 +125,8 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          transition={{ duration: 0.85, delay: 0.4 }}
-          className="text-liquid-gold mt-3 py-1 font-editorial text-[20px] font-medium leading-[1.25] tracking-[0.16em] uppercase sm:text-3xl"
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="text-liquid-gold mt-2.5 py-1 font-editorial text-[21px] font-bold leading-[1.25] tracking-[0.14em] uppercase sm:text-3xl"
         >
           {eventConfig.tagline}
         </motion.p>
@@ -144,17 +134,17 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-          transition={{ duration: 0.85, delay: 0.56 }}
-          className="mt-4 max-w-md px-2 font-editorial text-lg italic leading-relaxed text-[#F8F5F0]/75 sm:max-w-lg sm:text-2xl"
+          transition={{ duration: 0.8, delay: 0.56 }}
+          className="mt-4 max-w-md px-2 font-editorial text-lg italic leading-relaxed text-[#3D5B53] sm:max-w-lg sm:text-2xl"
         >
           “{eventConfig.heroQuote}”
         </motion.p>
 
-        {/* 4 Illuminated Medallion Avatars */}
+        {/* 4 Crisp Avatar Medallions */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
+          transition={{ duration: 0.75, delay: 0.7 }}
           className="mt-7 flex flex-col items-center gap-3"
         >
           <div className="flex -space-x-2.5">
@@ -163,7 +153,7 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
                 key={c.id}
                 href="#bloom"
                 title={c.name}
-                className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-[#07070A] ring-2 transition-transform duration-300 hover:z-10 hover:scale-110 sm:h-14 sm:w-14"
+                className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-white shadow-md ring-2 transition-transform duration-300 hover:z-10 hover:scale-110 sm:h-14 sm:w-14"
                 style={{ ['--tw-ring-color' as string]: c.accentColor }}
               >
                 <img
@@ -174,21 +164,21 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
               </a>
             ))}
           </div>
-          <div className="flex max-w-xs flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#F5D08A]/80 sm:max-w-none sm:text-[11px]">
+          <div className="flex max-w-xs flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#047857] sm:max-w-none">
             {eventConfig.celebrants.map((c, i) => (
               <React.Fragment key={c.id}>
                 <span className="whitespace-nowrap">
                   {c.name.split(' ').slice(-2).join(' ')}
                 </span>
                 {i < eventConfig.celebrants.length - 1 && (
-                  <span className="text-[#FF2E63]">✦</span>
+                  <span className="text-[#EC4899]">✦</span>
                 )}
               </React.Fragment>
             ))}
           </div>
         </motion.div>
 
-        {/* High-Contrast Liquid Gold & Ruby CTAs */}
+        {/* Bright Rose & Mint CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
@@ -198,7 +188,7 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
           <button
             type="button"
             onClick={handleToast}
-            className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F5D08A] via-[#FDE68A] to-[#D49B42] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#07070A] shadow-[0_0_32px_rgba(245,208,138,0.35)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
+            className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#EC4899] via-[#F472B6] to-[#10B981] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_12px_28px_rgba(236,72,153,0.32)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
           >
             {toasted ? (
               <>
@@ -215,22 +205,22 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
 
           <a
             href="#bloom"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#FF2E63]/65 bg-[#FF2E63]/15 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F8F5F0] backdrop-blur-sm transition-colors hover:bg-[#FF2E63] hover:text-white"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#10B981] bg-white/85 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#047857] shadow-xs transition-colors hover:bg-[#10B981] hover:text-white"
           >
             Khai hoa 4 nhân vật
           </a>
         </motion.div>
       </div>
 
-      {/* Bottom Editorial Strip */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between border-t border-white/10 pt-4 text-[10px] font-medium tracking-[0.22em] text-[#F8F5F0]/60 uppercase sm:pt-5 sm:text-[11px]">
+      {/* Bottom Strip */}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between border-t border-[#13302A]/10 pt-4 text-[10px] font-semibold tracking-[0.2em] text-[#4A6860] uppercase sm:pt-5 sm:text-[11px]">
         <span className="hidden sm:inline">{eventConfig.invitation.dateDisplay}</span>
         <a
           href="#bloom"
-          className="mx-auto inline-flex items-center gap-2 text-[#F5D08A] transition-colors hover:text-white sm:mx-0"
+          className="mx-auto inline-flex items-center gap-2 text-[#BE185D] transition-colors hover:text-[#047857] sm:mx-0"
         >
           <span>Khai hoa sinh nhật</span>
-          <ArrowDown className="h-3.5 w-3.5 text-[#FF2E63]" />
+          <ArrowDown className="h-3.5 w-3.5 text-[#10B981]" />
         </a>
         <span className="hidden sm:inline">{eventConfig.invitation.timeDisplay}</span>
       </div>

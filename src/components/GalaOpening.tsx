@@ -23,7 +23,7 @@ export const GalaOpening: React.FC<GalaOpeningProps> = ({ onOpened }) => {
     const musicStarted = withMusic ? soundEngine.startMusic() : false;
 
     if (!reducedMotion) {
-      const colors = ['#F5D08A', '#FF2E63', '#FFF7DF', '#D49B42'];
+      const colors = ['#F472B6', '#34D399', '#FBBF24', '#EC4899', '#6EE7B7'];
       window.setTimeout(() => {
         confetti({
           particleCount: 55,
@@ -70,17 +70,17 @@ export const GalaOpening: React.FC<GalaOpeningProps> = ({ onOpened }) => {
       aria-modal="true"
       aria-label="Mở thiệp mời Four of Us"
     >
-      {/* Left Cinema Curtain */}
+      {/* Left Blush-Mint Frosted Curtain */}
       <motion.div
-        className="obsidian-stage absolute inset-y-0 left-0 w-1/2 border-r border-[#F5D08A]/20"
+        className="obsidian-stage absolute inset-y-0 left-0 w-1/2 border-r border-[#F472B6]/25"
         initial={{ x: 0 }}
         animate={{ x: opening ? '-100%' : 0 }}
         transition={{ duration: 0.95, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
       />
 
-      {/* Right Cinema Curtain */}
+      {/* Right Blush-Mint Frosted Curtain */}
       <motion.div
-        className="obsidian-stage absolute inset-y-0 right-0 w-1/2 border-l border-[#F5D08A]/20"
+        className="obsidian-stage absolute inset-y-0 right-0 w-1/2 border-l border-[#34D399]/25"
         initial={{ x: 0 }}
         animate={{ x: opening ? '100%' : 0 }}
         transition={{ duration: 0.95, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
@@ -96,23 +96,23 @@ export const GalaOpening: React.FC<GalaOpeningProps> = ({ onOpened }) => {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex flex-col items-center px-6 text-center"
           >
-            <p className="mb-8 text-[10px] font-medium uppercase tracking-[0.44em] text-[#F5D08A]/80">
+            <span className="mb-7 rounded-full border border-[#F472B6]/35 bg-white/80 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.34em] text-[#BE185D] shadow-xs backdrop-blur-sm">
               {eventConfig.envelope.teaser}
-            </p>
+            </span>
 
             {/* Interactive Orbital Seal Button */}
             <button
               type="button"
               onClick={handleTrigger}
               aria-label="Chạm để mở thiệp mời"
-              className="group relative flex h-60 w-60 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5D08A] sm:h-68 sm:w-68"
+              className="group relative flex h-60 w-60 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EC4899] sm:h-68 sm:w-68"
             >
-              {/* Subtle Ruby + Gold ambient aura */}
+              {/* Soft Rose + Mint luminous halo */}
               <span
-                className="pointer-events-none absolute inset-0 rounded-full blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-0 rounded-full blur-3xl transition-opacity duration-500"
                 style={{
                   background:
-                    'radial-gradient(circle, rgba(255,46,99,0.28) 0%, rgba(245,208,138,0.16) 50%, transparent 72%)',
+                    'radial-gradient(circle, rgba(244,114,182,0.35) 0%, rgba(52,211,153,0.28) 52%, transparent 74%)',
                 }}
               />
 
@@ -129,31 +129,31 @@ export const GalaOpening: React.FC<GalaOpeningProps> = ({ onOpened }) => {
                   />
                 </defs>
                 <text
-                  fill="#F5D08A"
-                  fillOpacity="0.72"
+                  fill="#047857"
+                  fillOpacity="0.82"
                   fontSize="9.5"
-                  fontWeight="500"
+                  fontWeight="600"
                   letterSpacing="4.6"
                 >
                   <textPath href="#orbitPath" startOffset="0%">
-                    FOUR OF US · 15 · 01 · 2027 · BIRTHDAY GALA ·
+                    FOUR OF US · 15 · 01 · 2027 · BIRTHDAY PARTY ·
                   </textPath>
                 </text>
               </svg>
 
-              {/* Outer Hairline Gold Ring */}
-              <span className="pointer-events-none absolute inset-7 rounded-full border border-[#F5D08A]/35 transition-transform duration-500 group-hover:scale-105 group-hover:border-[#F5D08A]/80" />
+              {/* Outer Crisp Ring */}
+              <span className="pointer-events-none absolute inset-7 rounded-full border border-[#EC4899]/35 transition-transform duration-500 group-hover:scale-105 group-hover:border-[#10B981]" />
 
-              {/* Center Medallion */}
+              {/* Center Pearl Medallion */}
               <motion.div
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.94 }}
-                className="glass-panel relative flex h-32 w-32 flex-col items-center justify-center rounded-full shadow-[0_0_50px_rgba(245,208,138,0.22)] transition-all duration-300 group-hover:border-[#F5D08A] sm:h-36 sm:w-36"
+                className="glass-panel relative flex h-32 w-32 flex-col items-center justify-center rounded-full shadow-[0_18px_45px_rgba(236,72,153,0.22)] transition-all duration-300 group-hover:border-[#EC4899] sm:h-36 sm:w-36"
               >
-                <span className="text-liquid-gold font-editorial text-5xl font-semibold leading-none tracking-[0.12em] sm:text-6xl">
+                <span className="text-liquid-gold font-editorial text-5xl font-bold leading-none tracking-[0.12em] sm:text-6xl">
                   IV
                 </span>
-                <span className="mt-2 text-[9px] font-medium uppercase tracking-[0.32em] text-[#FF2E63]">
+                <span className="mt-2 rounded-full bg-gradient-to-r from-[#EC4899] to-[#10B981] px-3 py-0.5 text-[9px] font-bold uppercase tracking-[0.24em] text-white">
                   Chạm mở
                 </span>
               </motion.div>
@@ -162,16 +162,16 @@ export const GalaOpening: React.FC<GalaOpeningProps> = ({ onOpened }) => {
             <button
               type="button"
               onClick={() => setWithMusic((prev) => !prev)}
-              className="mt-9 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[11px] tracking-[0.14em] text-[#F8F5F0]/75 transition-colors hover:border-[#F5D08A]/45 hover:text-[#F5D08A]"
+              className="mt-9 inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-white/80 px-4 py-2 text-[11px] font-medium tracking-[0.1em] text-[#13302A] shadow-xs transition-colors hover:border-[#EC4899] hover:text-[#BE185D]"
             >
               {withMusic ? (
                 <>
-                  <Volume2 className="h-3.5 w-3.5 text-[#F5D08A]" />
+                  <Volume2 className="h-3.5 w-3.5 text-[#10B981]" />
                   <span>Mở kèm nhạc nền</span>
                 </>
               ) : (
                 <>
-                  <VolumeX className="h-3.5 w-3.5 text-[#F8F5F0]/50" />
+                  <VolumeX className="h-3.5 w-3.5 text-[#64748B]" />
                   <span>Không phát nhạc</span>
                 </>
               )}
@@ -180,13 +180,13 @@ export const GalaOpening: React.FC<GalaOpeningProps> = ({ onOpened }) => {
         )}
       </AnimatePresence>
 
-      {/* Expanding Golden Shockwave Ring when triggered */}
+      {/* Expanding Mint-Rose Shockwave Ring */}
       {opening && !reducedMotion && (
         <motion.div
           initial={{ scale: 0.3, opacity: 0.9 }}
           animate={{ scale: 4.5, opacity: 0 }}
           transition={{ duration: 0.9, ease: 'easeOut' }}
-          className="pointer-events-none relative z-20 h-44 w-44 rounded-full border-2 border-[#F5D08A]"
+          className="pointer-events-none relative z-20 h-44 w-44 rounded-full border-2 border-[#EC4899]"
         />
       )}
     </div>
