@@ -5,20 +5,6 @@ import { Heart, Sparkles, RotateCcw, CalendarHeart } from 'lucide-react';
 import { eventConfig } from '../config/event.config';
 import { soundEngine } from '../utils/audio';
 
-const CHEER_KEY = 'four_of_us_gala_cheers_v1';
-
-function loadCheers(): Record<string, number> {
-  try {
-    const raw = localStorage.getItem(CHEER_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {
-    // ignore
-  }
-  return Object.fromEntries(
-    eventConfig.celebrants.map((c, i) => [c.id, 18 + i * 4])
-  );
-}
-
 const OUTER_PETALS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
 const INNER_PETALS = [15, 75, 135, 195, 255, 315];
 
@@ -26,7 +12,6 @@ export const BloomStage: React.FC = () => {
   const celebrants = eventConfig.celebrants;
   const [bloomed, setBloomed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [cheers, setCheers] = useState<Record<string, number>>(loadCheers);
   const [cheeredIds, setCheeredIds] = useState<string[]>([]);
 
   const activePerson = celebrants[activeIndex];
@@ -68,15 +53,8 @@ export const BloomStage: React.FC = () => {
       ticks: 150,
     });
 
-    const next = { ...cheers, [personId]: (cheers[personId] || 15) + 1 };
-    setCheers(next);
     if (!cheeredIds.includes(personId)) {
       setCheeredIds((prev) => [...prev, personId]);
-    }
-    try {
-      localStorage.setItem(CHEER_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
     }
   };
 
@@ -381,7 +359,9 @@ export const BloomStage: React.FC = () => {
                                     }`}
                                   />
                                   <span>
-                                    Chúc mừng ({cheers[person.id] || 0})
+                                    {cheeredIds.includes(person.id)
+                                      ? 'Đã gửi lời chúc!'
+                                      : 'Thả tim chúc mừng'}
                                   </span>
                                 </button>
 
@@ -492,9 +472,9 @@ export const BloomStage: React.FC = () => {
                             }`}
                           />
                           <span>
-                            Chúc mừng{' '}
-                            {activePerson.name.split(' ').slice(-2).join(' ')} (
-                            {cheers[activePerson.id] || 0})
+                            {cheeredIds.includes(activePerson.id)
+                              ? `Đã chúc mừng ${activePerson.name.split(' ').slice(-2).join(' ')}!`
+                              : `Thả tim chúc mừng ${activePerson.name.split(' ').slice(-2).join(' ')}`}
                           </span>
                         </button>
                       </div>

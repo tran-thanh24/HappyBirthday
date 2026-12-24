@@ -9,25 +9,14 @@ interface PremiereHeroProps {
   ready: boolean;
 }
 
-const TOAST_KEY = 'four_of_us_toast_count_v1';
-
-function getStoredToasts(): number {
-  try {
-    const raw = localStorage.getItem(TOAST_KEY);
-    return raw ? Math.max(12, Number(raw) || 12) : 12;
-  } catch {
-    return 12;
-  }
-}
-
 export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
   const [toasted, setToasted] = useState(false);
-  const [toastCount, setToastCount] = useState<number>(getStoredToasts);
   const [pulseKey, setPulseKey] = useState(0);
 
   const handleToast = (e: React.MouseEvent<HTMLButtonElement>) => {
     soundEngine.playGlassClink();
     setPulseKey((k) => k + 1);
+    setToasted(true);
 
     const rect = e.currentTarget.getBoundingClientRect();
     confetti({
@@ -40,17 +29,6 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
       colors: ['#F472B6', '#34D399', '#FBBF24', '#EC4899', '#6EE7B7'],
       scalar: 0.88,
     });
-
-    if (!toasted) {
-      setToasted(true);
-      const next = toastCount + 1;
-      setToastCount(next);
-      try {
-        localStorage.setItem(TOAST_KEY, String(next));
-      } catch {
-        // ignore
-      }
-    }
   };
 
   return (
@@ -193,12 +171,12 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
             {toasted ? (
               <>
                 <Check className="h-4 w-4 shrink-0" />
-                <span>Cheers! ({toastCount})</span>
+                <span>Đã nâng ly · Cheers!</span>
               </>
             ) : (
               <>
                 <Wine className="h-4 w-4 shrink-0 transition-transform group-hover:-rotate-12" />
-                <span>Nâng ly chúc mừng ({toastCount})</span>
+                <span>Nâng ly chúc mừng</span>
               </>
             )}
           </button>
