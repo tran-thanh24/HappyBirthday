@@ -77,7 +77,7 @@ export const BloomStage: React.FC = () => {
         transition={{ duration: 0.7 }}
       />
 
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto max-w-6xl">
         {/* Editorial Header */}
         <motion.div
           className="mx-auto max-w-2xl text-center"
@@ -266,8 +266,8 @@ export const BloomStage: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
-                {/* DESKTOP: 4 Expanding Strips (Expanded = 2-Column Unobstructed Portrait + Crisp White Story Panel) */}
-                <div className="hidden h-[480px] gap-3.5 lg:flex">
+                {/* DESKTOP: 4 Expanding Strips (min-h ensures button & text NEVER clip) */}
+                <div className="hidden min-h-[540px] items-stretch gap-3.5 lg:flex">
                   {celebrants.map((person, idx) => {
                     const isActive = idx === activeIndex;
                     const issue = `0${idx + 1}`;
@@ -351,7 +351,7 @@ export const BloomStage: React.FC = () => {
                               initial={{ opacity: 0, x: 16 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ duration: 0.4, delay: 0.1 }}
-                              className="col-span-7 flex flex-col justify-between bg-white p-7 xl:p-8"
+                              className="col-span-7 flex flex-col justify-between bg-white p-6 xl:p-7"
                             >
                               <div>
                                 <span
@@ -363,15 +363,15 @@ export const BloomStage: React.FC = () => {
                                 >
                                   {person.role}
                                 </span>
-                                <h3 className="mt-3 font-editorial text-4xl font-bold leading-tight text-[#13302A]">
+                                <h3 className="mt-2.5 font-editorial text-3xl font-bold leading-tight text-[#13302A] xl:text-4xl">
                                   {person.name}
                                 </h3>
-                                <p className="mt-3 text-sm leading-relaxed text-[#3D5B53]">
+                                <p className="mt-2.5 text-sm leading-relaxed text-[#3D5B53]">
                                   {person.shortIntro}
                                 </p>
 
                                 <blockquote
-                                  className="mt-5 rounded-2xl border-l-4 px-4 py-3.5"
+                                  className="mt-4 rounded-2xl border-l-4 px-4 py-3"
                                   style={{
                                     borderColor: person.accentColor,
                                     backgroundColor: person.accentSoft,
@@ -383,17 +383,17 @@ export const BloomStage: React.FC = () => {
                                   >
                                     Lời chúc tuổi mới
                                   </p>
-                                  <p className="mt-1.5 font-editorial text-lg italic leading-relaxed text-[#13302A]">
+                                  <p className="mt-1 font-editorial text-[17px] italic leading-relaxed text-[#13302A]">
                                     “{person.personalWish}”
                                   </p>
                                 </blockquote>
 
-                                <p className="mt-4 font-editorial text-sm italic text-[#5B756D]">
+                                <p className="mt-3.5 font-editorial text-sm italic text-[#5B756D]">
                                   — “{person.quote}”
                                 </p>
                               </div>
 
-                              <div className="mt-5 flex items-center justify-between border-t border-[#13302A]/10 pt-5">
+                              <div className="mt-4 flex items-center justify-between border-t border-[#13302A]/10 pt-4">
                                 <button
                                   type="button"
                                   onClick={(e) =>
