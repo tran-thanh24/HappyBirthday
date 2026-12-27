@@ -1,24 +1,73 @@
 @import "tailwindcss";
 
 @theme {
-  --color-blush: #FCE7F3;
-  --color-blush-soft: #FFF5F8;
-  --color-rose: #EC4899;
-  --color-rose-deep: #BE185D;
-  --color-mint: #10B981;
-  --color-mint-soft: #D1FAE5;
-  --color-mint-deep: #047857;
-  --color-ink: #13302A;
-
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+/* Theme 1 (Default): Blush Pink & Fresh Mint */
+:root,
+[data-theme="mint-rose"] {
+  --bg-page: #FFF7FA;
+  --bg-stage:
+    radial-gradient(ellipse 68% 52% at 15% 15%, rgba(244, 114, 182, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 86% 22%, rgba(52, 211, 153, 0.3) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 50% at 78% 85%, rgba(251, 207, 232, 0.55) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 48% at 18% 84%, rgba(167, 243, 208, 0.48) 0%, transparent 60%),
+    linear-gradient(155deg, #FFF5F9 0%, #FFFFFF 48%, #ECFDF5 100%);
+  --bg-section-alt: linear-gradient(180deg, #FFFFFF 0%, #FFF5F9 52%, #ECFDF5 100%);
+  --text-gradient: linear-gradient(120deg, #DB2777 0%, #F43F5E 38%, #059669 85%, #10B981 100%);
+  --btn-gradient: linear-gradient(90deg, #EC4899 0%, #F472B6 48%, #10B981 100%);
+  --accent-primary: #EC4899;
+  --accent-secondary: #10B981;
+  --accent-ink: #13302A;
+  --accent-soft: #FCE7F3;
+  --accent-soft-2: #ECFDF5;
+}
+
+/* Theme 2: Coastal Sky Blue & Sunlit Coral */
+[data-theme="coastal-sky"] {
+  --bg-page: #F4FAFF;
+  --bg-stage:
+    radial-gradient(ellipse 68% 52% at 16% 18%, rgba(56, 189, 248, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 64% 54% at 85% 20%, rgba(251, 146, 60, 0.26) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 50% at 78% 84%, rgba(186, 230, 253, 0.6) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 48% at 20% 82%, rgba(254, 243, 199, 0.65) 0%, transparent 60%),
+    linear-gradient(155deg, #F0F9FF 0%, #FFFFFF 48%, #FFFBEB 100%);
+  --bg-section-alt: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 52%, #FFFBEB 100%);
+  --text-gradient: linear-gradient(120deg, #0284C7 0%, #0EA5E9 42%, #EA580C 88%, #F97316 100%);
+  --btn-gradient: linear-gradient(90deg, #0284C7 0%, #38BDF8 48%, #F97316 100%);
+  --accent-primary: #0284C7;
+  --accent-secondary: #F97316;
+  --accent-ink: #0F2942;
+  --accent-soft: #E0F2FE;
+  --accent-soft-2: #FFF7ED;
+}
+
+/* Theme 3: Pastel Lavender & Buttercream Gold */
+[data-theme="lavender-gold"] {
+  --bg-page: #FAF7FF;
+  --bg-stage:
+    radial-gradient(ellipse 68% 52% at 15% 15%, rgba(167, 139, 250, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 86% 22%, rgba(250, 204, 21, 0.28) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 50% at 78% 85%, rgba(233, 213, 255, 0.6) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 48% at 18% 84%, rgba(254, 249, 195, 0.65) 0%, transparent 60%),
+    linear-gradient(155deg, #F5F3FF 0%, #FFFFFF 48%, #FEFCE8 100%);
+  --bg-section-alt: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 52%, #FEFCE8 100%);
+  --text-gradient: linear-gradient(120deg, #7C3AED 0%, #9333EA 42%, #D97706 88%, #EAB308 100%);
+  --btn-gradient: linear-gradient(90deg, #7C3AED 0%, #A855F7 50%, #EAB308 100%);
+  --accent-primary: #7C3AED;
+  --accent-secondary: #D97706;
+  --accent-ink: #24183A;
+  --accent-soft: #F3E8FF;
+  --accent-soft-2: #FEFCE8;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FFF7FA;
-    color: var(--color-ink);
+    background-color: var(--bg-page);
+    color: var(--accent-ink);
     overflow-x: hidden;
   }
 
@@ -34,33 +83,33 @@
   }
 }
 
-/* Bright, fresh Blush Pink x Mint Green luminous backdrop */
 .obsidian-stage {
-  background:
-    radial-gradient(ellipse 68% 52% at 15% 15%, rgba(244, 114, 182, 0.28) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 55% at 86% 22%, rgba(52, 211, 153, 0.3) 0%, transparent 58%),
-    radial-gradient(ellipse 60% 50% at 78% 85%, rgba(251, 207, 232, 0.55) 0%, transparent 62%),
-    radial-gradient(ellipse 55% 48% at 18% 84%, rgba(167, 243, 208, 0.48) 0%, transparent 60%),
-    linear-gradient(155deg, #FFF5F9 0%, #FFFFFF 48%, #ECFDF5 100%);
+  background: var(--bg-stage);
+  transition: background 0.5s ease;
 }
 
-/* Vibrant Rose-to-Mint editorial gradient text (high contrast on light bg) */
+.section-alt-surface {
+  background: var(--bg-section-alt);
+}
+
 .text-liquid-gold {
-  background: linear-gradient(120deg, #DB2777 0%, #F43F5E 38%, #059669 85%, #10B981 100%);
+  background: var(--text-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Frosted pearl glass surface */
+.btn-theme-gradient {
+  background: var(--btn-gradient);
+}
+
 .glass-panel {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
-  border: 1px solid rgba(236, 72, 153, 0.22);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.72) 100%);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
-/* Slow orbital rotation for the opening emblem */
 @keyframes slow-orbit {
   from {
     transform: rotate(0deg);
@@ -74,7 +123,6 @@
   animation: slow-orbit 26s linear infinite;
 }
 
-/* Equalizer bars for music toggle */
 @keyframes eq-bar {
   0%, 100% {
     transform: scaleY(0.35);

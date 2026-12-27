@@ -74,7 +74,7 @@ export interface EventConfig {
     defaultVolume: number;
   };
   palette: EventPalette;
-  celebrants: [Celebrant, Celebrant, Celebrant, Celebrant];
+  celebrants: Celebrant[];
   timeline: TimelineItem[];
   departments: string[];
   initialWishes: WishEntry[];

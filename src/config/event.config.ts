@@ -10,27 +10,27 @@ import type { EventConfig } from '../types';
 const BASE_URL = import.meta.env.BASE_URL;
 
 export const eventConfig: EventConfig = {
-  eventName: 'FOUR OF US',
-  tagline: 'MỘT NGÀY – BỐN ĐIỀU ƯỚC',
+  eventName: 'THREE OF US',
+  tagline: 'MỘT NGÀY – BA ĐIỀU ƯỚC',
   subtitle: 'Tiệc Sinh Nhật Đặc Biệt',
-  heroQuote: 'Cùng nâng ly, thổi nến và lưu giữ những khoảnh khắc đẹp.',
-  companyName: 'Private Birthday Soirée',
-  companyLogoText: 'FOUR OF US',
+  heroQuote: 'Cùng nâng ly, mỉm cười và lưu giữ những khoảnh khắc đẹp nhất tháng Giêng.',
+  companyName: 'Private Birthday Party',
+  companyLogoText: 'THREE OF US',
   companyLogoUrl: '', // Để trống để dùng monogram cao cấp, hoặc dán đường dẫn logo PNG/SVG
   heroImageUrl: `${BASE_URL}images/hero-cake.jpg`,
 
   envelope: {
     teaser: 'Bạn có một lời mời đặc biệt',
     buttonLabel: 'Chạm để mở thiệp',
-    sealText: 'IV',
-    editionLabel: 'Private Birthday Soirée',
+    sealText: 'III',
+    editionLabel: 'Private Birthday Party',
   },
 
   invitation: {
     salutation: 'Trân trọng kính mời',
     guestGroup: 'QUÝ ANH CHỊ VÀ TOÀN THỂ ĐỒNG NGHIỆP',
     message:
-      'Tháng Giêng lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của bốn thành viên tháng 01 — Công Thành, An Ngân, Hương Giang và Tuấn Minh — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
+      'Tháng Giêng lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của ba thành viên tháng 01 — Công Thành, An Ngân và Hương Giang — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
     dateDisplay: 'Thứ Sáu, ngày 15 tháng 01 năm 2027',
     timeDisplay: '18:00 – 23:00',
     venueName: 'Đang cập nhật',
@@ -119,29 +119,11 @@ export const eventConfig: EventConfig = {
         'Chúc chị Hương Giang tuổi mới thật nhiều sức khỏe, gia đình hạnh phúc viên mãn, công việc thuận buồm xuôi gió và mãi tươi trẻ.',
       candleWish:
         'Chúc năm mới bình an, mọi con số đều tròn đầy và mỗi ngày trôi qua đều nhẹ nhàng, vui vẻ.',
-      portraitUrl: `${BASE_URL}images/celebrant-3.jpg?v=2`,
-      accentColor: '#EA580C',
-      accentSoft: '#FFF7ED',
-      monogram: 'HG',
-      quote: 'Vững vàng từ những điều nhỏ bé, trọn vẹn trong từng khoảnh khắc.',
-    },
-    {
-      id: 'tuan-minh',
-      name: 'Trần Tuấn Minh',
-      role: 'Nhân viên Data Analyst',
-      department: 'Data Analyst',
-      birthDate: '30 Tháng 01',
-      shortIntro:
-        'Trẻ trung, sắc bén và nhạy bén với những con số — người luôn biến dữ liệu thành góc nhìn sáng rõ và mang tới tinh thần tươi mới.',
-      personalWish:
-        'Chúc Tuấn Minh tuổi mới thật nhiều bứt phá, tư duy ngày càng sắc bén, chinh phục thêm nhiều cột mốc mới và luôn vui vẻ, nhiệt huyết.',
-      candleWish:
-        'Chúc cho chặng đường tuổi mới rực rỡ, nhiều cơ hội lớn và luôn giữ lửa đam mê trong công việc.',
-      portraitUrl: `${BASE_URL}images/celebrant-4.jpg?v=2`,
+      portraitUrl: `${BASE_URL}images/celebrant-3.jpg?v=3`,
       accentColor: '#0284C7',
       accentSoft: '#F0F9FF',
-      monogram: 'TM',
-      quote: 'Mỗi con số đều kể một câu chuyện đáng giá.',
+      monogram: 'HG',
+      quote: 'Vững vàng từ những điều nhỏ bé, trọn vẹn trong từng khoảnh khắc.',
     },
   ],
 

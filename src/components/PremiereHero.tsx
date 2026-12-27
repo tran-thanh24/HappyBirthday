@@ -1,15 +1,29 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Wine, ArrowDown, Check, Sparkles } from 'lucide-react';
+import { Wine, ArrowDown, Check, Sparkles, Palette } from 'lucide-react';
 import { eventConfig } from '../config/event.config';
 import { soundEngine } from '../utils/audio';
 
+export type ThemeId = 'mint-rose' | 'coastal-sky' | 'lavender-gold';
+
+const THEMES: { id: ThemeId; label: string; dot1: string; dot2: string }[] = [
+  { id: 'mint-rose', label: 'Hồng Mint', dot1: '#EC4899', dot2: '#10B981' },
+  { id: 'coastal-sky', label: 'Biển Xanh', dot1: '#0284C7', dot2: '#F97316' },
+  { id: 'lavender-gold', label: 'Oải Hương', dot1: '#7C3AED', dot2: '#EAB308' },
+];
+
 interface PremiereHeroProps {
   ready: boolean;
+  theme: ThemeId;
+  onChangeTheme: (next: ThemeId) => void;
 }
 
-export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
+export const PremiereHero: React.FC<PremiereHeroProps> = ({
+  ready,
+  theme,
+  onChangeTheme,
+}) => {
   const [toasted, setToasted] = useState(false);
   const [pulseKey, setPulseKey] = useState(0);
 
@@ -53,26 +67,49 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
       </AnimatePresence>
 
       {/* Top Bright Navigation */}
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between border-b border-[#13302A]/10 pb-4 sm:pb-5">
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 border-b border-[#13302A]/10 pb-4 sm:pb-5">
         <div className="flex items-center gap-2.5 sm:gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#EC4899] to-[#10B981] font-editorial text-sm font-bold text-white shadow-sm">
-            IV
+          <span className="btn-theme-gradient flex h-8 w-8 items-center justify-center rounded-full font-editorial text-sm font-bold text-white shadow-sm">
+            {eventConfig.envelope.sealText}
           </span>
           <span className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#13302A]">
             {eventConfig.eventName}
           </span>
         </div>
 
-        <nav className="hidden items-center gap-8 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#35524B] sm:flex">
-          <a href="#bloom" className="transition-colors hover:text-[#EC4899]">
-            Khai Hoa · 4 Nhân Vật
-          </a>
-          <a href="#ticket" className="transition-colors hover:text-[#059669]">
-            Vé Mời VIP
-          </a>
-        </nav>
+        {/* Interactive 3-Style Theme Switcher */}
+        <div
+          className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/85 p-1 shadow-xs backdrop-blur-md"
+          role="group"
+          aria-label="Chọn phong cách màu sắc"
+        >
+          <Palette className="ml-2 mr-1 hidden h-3.5 w-3.5 text-[#5B756D] sm:block" />
+          {THEMES.map((t) => {
+            const active = theme === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => onChangeTheme(t.id)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold transition-all sm:px-3 sm:text-[11px] ${
+                  active
+                    ? 'bg-[#13302A] text-white shadow-xs'
+                    : 'text-[#35524B] hover:bg-black/5'
+                }`}
+              >
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{
+                    background: `linear-gradient(135deg, ${t.dot1}, ${t.dot2})`,
+                  }}
+                />
+                <span>{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
 
-        <span className="rounded-full border border-[#10B981]/35 bg-[#ECFDF5] px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-[#047857] sm:text-[11px]">
+        <span className="hidden rounded-full border border-black/10 bg-white/80 px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-[#13302A] md:inline-block sm:text-[11px]">
           15 · 01 · 2027
         </span>
       </header>
@@ -166,7 +203,7 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
           <button
             type="button"
             onClick={handleToast}
-            className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#EC4899] via-[#F472B6] to-[#10B981] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_12px_28px_rgba(236,72,153,0.32)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
+            className="btn-theme-gradient group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_12px_28px_rgba(236,72,153,0.28)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
           >
             {toasted ? (
               <>
@@ -183,9 +220,9 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({ ready }) => {
 
           <a
             href="#bloom"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#10B981] bg-white/85 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#047857] shadow-xs transition-colors hover:bg-[#10B981] hover:text-white"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#13302A]/20 bg-white/90 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#13302A] shadow-xs transition-colors hover:bg-[#13302A] hover:text-white"
           >
-            Khai hoa 4 nhân vật
+            Khai hoa 3 nhân vật
           </a>
         </motion.div>
       </div>

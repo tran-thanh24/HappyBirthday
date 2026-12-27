@@ -51,8 +51,8 @@ export const GoldenTicket: React.FC = () => {
       >
         {/* Bright Pearl White & Blush-Mint VIP Event Ticket */}
         <div className="relative overflow-hidden rounded-3xl border border-[#F472B6]/35 bg-white shadow-[0_24px_70px_rgba(16,185,129,0.14)]">
-          {/* Top Blush-to-Mint Shimmer Bar */}
-          <div className="h-1.5 w-full bg-gradient-to-r from-[#EC4899] via-[#F9A8D4] to-[#10B981]" />
+          {/* Top Theme Shimmer Bar */}
+          <div className="btn-theme-gradient h-1.5 w-full" />
 
           {/* Physical Ticket Cutout Notches on Desktop */}
           <span className="pointer-events-none absolute -left-3.5 top-1/2 hidden h-7 w-7 -translate-y-1/2 rounded-full border border-[#F472B6]/30 bg-[#FFF5F9] md:block" />
@@ -172,7 +172,7 @@ export const GoldenTicket: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setCalendarOpen((v) => !v)}
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#EC4899] via-[#F472B6] to-[#10B981] px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_10px_25px_rgba(236,72,153,0.3)] transition-transform hover:scale-[1.02] sm:w-auto"
+                    className="btn-theme-gradient inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_10px_25px_rgba(236,72,153,0.28)] transition-transform hover:scale-[1.02] sm:w-auto"
                   >
                     <CalendarPlus className="h-4 w-4" />
                     Thêm sự kiện vào lịch
@@ -211,7 +211,7 @@ export const GoldenTicket: React.FC = () => {
                   Admit One
                 </p>
                 <p className="text-liquid-gold mt-1 font-editorial text-4xl font-bold tracking-[0.15em]">
-                  IV
+                  {eventConfig.envelope.sealText}
                 </p>
                 <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#047857]">
                   15 · 01 · 2027
@@ -235,7 +235,7 @@ export const GoldenTicket: React.FC = () => {
                   )}
                 </div>
                 <span className="mt-2 font-mono text-[9px] font-semibold tracking-[0.24em] text-[#047857]">
-                  FOU-2027-0115
+                  TOU-2027-0115
                 </span>
               </div>
             </div>

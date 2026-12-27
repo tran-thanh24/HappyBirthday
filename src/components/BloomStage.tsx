@@ -5,7 +5,7 @@ import { Heart, Sparkles, RotateCcw, CalendarHeart, Crown } from 'lucide-react';
 import { eventConfig } from '../config/event.config';
 import { soundEngine } from '../utils/audio';
 
-const PRINCE_IDS = new Set(['cong-thanh', 'tuan-minh']);
+const PRINCE_IDS = new Set(['cong-thanh']);
 
 function getRoyalTitle(id: string): string {
   return PRINCE_IDS.has(id) ? 'Hoàng Tử' : 'Công Chúa';
@@ -64,7 +64,7 @@ export const BloomStage: React.FC = () => {
   return (
     <section
       id="bloom"
-      className="relative overflow-hidden border-t border-[#EC4899]/15 bg-gradient-to-b from-[#FFFFFF] via-[#FFF5F9] to-[#ECFDF5] py-16 sm:py-24 px-4 sm:px-8 text-[#13302A]"
+      className="section-alt-surface relative overflow-hidden border-t border-black/8 py-16 sm:py-24 px-4 sm:px-8 text-[#13302A]"
     >
       {/* Dynamic Soft Pastel Mood Aura */}
       <motion.div
@@ -86,14 +86,14 @@ export const BloomStage: React.FC = () => {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65 }}
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE7F3] px-4 py-1 text-[10px] font-bold uppercase tracking-[0.26em] text-[#BE185D]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.26em] text-[#BE185D] shadow-xs ring-1 ring-black/5">
             <Crown className="h-3.5 w-3.5 text-[#EC4899]" />
-            2 Hoàng Tử · 2 Công Chúa · Tháng 01
+            1 Hoàng Tử · 2 Công Chúa · Tháng 01
           </span>
           <h2 className="mt-3 font-editorial text-4xl font-bold text-[#13302A] sm:text-6xl">
             {bloomed ? (
               <>
-                Hai Hoàng Tử &amp; <span className="text-liquid-gold">Hai Công Chúa</span>
+                Một Hoàng Tử &amp; <span className="text-liquid-gold">Hai Công Chúa</span>
               </>
             ) : (
               <>
@@ -103,8 +103,8 @@ export const BloomStage: React.FC = () => {
           </h2>
           <p className="mt-3 text-sm text-[#4A6860] sm:text-base">
             {bloomed
-              ? 'Chạm vào từng nhân vật để đọc câu chuyện và gửi lời chúc riêng tới 2 Hoàng Tử & 2 Công Chúa của tháng 01.'
-              : 'Chạm vào đóa hoa hồng để hoa bung nở, mở màn giới thiệu 2 Hoàng Tử và 2 Công Chúa của bữa tiệc.'}
+              ? 'Chạm vào từng nhân vật để đọc câu chuyện và gửi lời chúc riêng tới 1 Hoàng Tử & 2 Công Chúa của tháng 01.'
+              : 'Chạm vào đóa hoa hồng để hoa bung nở, mở màn giới thiệu 1 Hoàng Tử và 2 Công Chúa của bữa tiệc.'}
           </p>
         </motion.div>
 
@@ -240,11 +240,11 @@ export const BloomStage: React.FC = () => {
                     />
                   </motion.svg>
 
-                  {/* Center Crown + IV Monogram */}
+                  {/* Center Crown + III Monogram */}
                   <div className="pointer-events-none absolute z-20 flex flex-col items-center">
                     <Crown className="mb-0.5 h-4 w-4 text-[#EC4899]" />
                     <span className="text-liquid-gold font-editorial text-2xl font-bold leading-none tracking-[0.14em]">
-                      IV
+                      {eventConfig.envelope.sealText}
                     </span>
                   </div>
                 </button>
@@ -252,7 +252,7 @@ export const BloomStage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleBloom}
-                  className="mt-6 inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-gradient-to-r from-[#EC4899] via-[#F472B6] to-[#10B981] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-white shadow-[0_12px_30px_rgba(236,72,153,0.35)] transition-transform hover:scale-105 active:scale-95"
+                  className="btn-theme-gradient mt-6 inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-8 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-white shadow-[0_12px_30px_rgba(236,72,153,0.3)] transition-transform hover:scale-105 active:scale-95"
                 >
                   <Sparkles className="h-4 w-4" />
                   Chạm để khai hoa
@@ -417,7 +417,7 @@ export const BloomStage: React.FC = () => {
                                 </button>
 
                                 <span className="text-[11px] font-semibold tracking-[0.18em] text-[#6B867E] uppercase">
-                                  {issue} / 04
+                                  {issue} / 0{celebrants.length}
                                 </span>
                               </div>
                             </motion.div>
@@ -533,8 +533,8 @@ export const BloomStage: React.FC = () => {
                     </motion.div>
                   </AnimatePresence>
 
-                  {/* 4-Avatar Selector Dock on Mobile */}
-                  <div className="mt-4 grid grid-cols-4 gap-2">
+                  {/* 3-Avatar Selector Dock on Mobile */}
+                  <div className="mt-4 grid grid-cols-3 gap-2.5">
                     {celebrants.map((c, idx) => {
                       const isCurrent = idx === activeIndex;
                       return (

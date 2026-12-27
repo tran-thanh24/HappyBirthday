@@ -136,7 +136,7 @@ export const GalaOpening: React.FC<GalaOpeningProps> = ({ onOpened }) => {
                   letterSpacing="4.6"
                 >
                   <textPath href="#orbitPath" startOffset="0%">
-                    FOUR OF US · 15 · 01 · 2027 · BIRTHDAY PARTY ·
+                    THREE OF US · 15 · 01 · 2027 · BIRTHDAY PARTY ·
                   </textPath>
                 </text>
               </svg>
@@ -151,7 +151,7 @@ export const GalaOpening: React.FC<GalaOpeningProps> = ({ onOpened }) => {
                 className="glass-panel relative flex h-32 w-32 flex-col items-center justify-center rounded-full shadow-[0_18px_45px_rgba(236,72,153,0.22)] transition-all duration-300 group-hover:border-[#EC4899] sm:h-36 sm:w-36"
               >
                 <span className="text-liquid-gold font-editorial text-5xl font-bold leading-none tracking-[0.12em] sm:text-6xl">
-                  IV
+                  {eventConfig.envelope.sealText}
                 </span>
                 <span className="mt-2 rounded-full bg-gradient-to-r from-[#EC4899] to-[#10B981] px-3 py-0.5 text-[9px] font-bold uppercase tracking-[0.24em] text-white">
                   Chạm mở
