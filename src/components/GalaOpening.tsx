@@ -136,7 +136,7 @@ export const GalaOpening: React.FC<GalaOpeningProps> = ({ onOpened }) => {
                   letterSpacing="4.6"
                 >
                   <textPath href="#orbitPath" startOffset="0%">
-                    THREE OF US · 15 · 01 · 2027 · BIRTHDAY PARTY ·
+                    THREE OF US · 08 · 01 · 2027 · BIRTHDAY PARTY ·
                   </textPath>
                 </text>
               </svg>

@@ -214,7 +214,7 @@ export const GoldenTicket: React.FC = () => {
                   {eventConfig.envelope.sealText}
                 </p>
                 <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#047857]">
-                  15 · 01 · 2027
+                  08 · 01 · 2027
                 </p>
               </div>
 
@@ -235,7 +235,7 @@ export const GoldenTicket: React.FC = () => {
                   )}
                 </div>
                 <span className="mt-2 font-mono text-[9px] font-semibold tracking-[0.24em] text-[#047857]">
-                  TOU-2027-0115
+                  TOU-2027-0108
                 </span>
               </div>
             </div>

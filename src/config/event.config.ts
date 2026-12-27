@@ -31,10 +31,10 @@ export const eventConfig: EventConfig = {
     guestGroup: 'QUÝ ANH CHỊ VÀ TOÀN THỂ ĐỒNG NGHIỆP',
     message:
       'Tháng Giêng lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của ba thành viên tháng 01 — Công Thành, An Ngân và Hương Giang — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
-    dateDisplay: 'Thứ Sáu, ngày 15 tháng 01 năm 2027',
+    dateDisplay: 'Thứ Sáu, ngày 08 tháng 01 năm 2027',
     timeDisplay: '18:00 – 23:00',
-    venueName: 'Đang cập nhật',
-    venueAddress: 'Địa điểm cụ thể sẽ được thông báo sớm tới mọi người',
+    venueName: 'Quán nhậu Tuấn Hói',
+    venueAddress: 'Cùng tụ họp nâng ly và chung vui tại Quán nhậu Tuấn Hói',
     dressCode: 'Hồng Phấn · Xanh Mint · Trắng Kem · Vàng Pastel',
     dressCodeColors: [
       { name: 'Hồng Phấn', hex: '#F9A8D4' },
@@ -42,12 +42,13 @@ export const eventConfig: EventConfig = {
       { name: 'Trắng Kem', hex: '#FFFBF5' },
       { name: 'Vàng Pastel', hex: '#FDE68A' },
     ],
-    googleMapsUrl: '',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Qu%C3%A1n+nh%E1%BA%ADu+Tu%E1%BA%A5n+H%C3%B3i',
   },
 
   dateTime: {
-    startIso: '2027-01-15T18:00:00+07:00',
-    endIso: '2027-01-15T23:00:00+07:00',
+    startIso: '2027-01-08T18:00:00+07:00',
+    endIso: '2027-01-08T23:00:00+07:00',
     timezone: 'Asia/Ho_Chi_Minh',
     startedMessage: 'Bữa tiệc đã bắt đầu!',
   },

@@ -110,7 +110,7 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({
         </div>
 
         <span className="hidden rounded-full border border-black/10 bg-white/80 px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-[#13302A] md:inline-block sm:text-[11px]">
-          15 · 01 · 2027
+          08 · 01 · 2027
         </span>
       </header>
 
