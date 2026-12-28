@@ -112,13 +112,13 @@ export const BloomStage: React.FC = () => {
         <div className="mt-12">
           <AnimatePresence mode="wait">
             {!bloomed ? (
-              /* LARGE SCULPTED LUXURY ROSE BOUQUET (Blush Pink, Cream & Fresh Mint) */
+              /* REAL LUSH WRAPPED ROSE BOUQUET WITH BLOOM INTERACTION */
               <motion.div
                 key="sculptural-flower"
                 initial={{ opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.25 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, scale: 1.22 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col items-center py-2"
               >
                 <button
@@ -129,227 +129,61 @@ export const BloomStage: React.FC = () => {
                 >
                   {/* Luminous Pastel Pink-Mint Aura */}
                   <motion.div
-                    className="pointer-events-none absolute top-4 h-72 w-72 rounded-full blur-3xl sm:h-80 sm:w-80"
+                    className="pointer-events-none absolute -inset-4 rounded-full blur-3xl"
                     style={{
                       background:
-                        'radial-gradient(circle, rgba(244,114,182,0.42) 0%, rgba(52,211,153,0.34) 55%, transparent 76%)',
+                        'radial-gradient(circle, rgba(244,114,182,0.45) 0%, rgba(52,211,153,0.32) 55%, transparent 76%)',
                     }}
-                    animate={{ scale: [0.94, 1.08, 0.94], opacity: [0.75, 1, 0.75] }}
+                    animate={{ scale: [0.95, 1.08, 0.95], opacity: [0.75, 1, 0.75] }}
                     transition={{ duration: 3.4, repeat: Infinity }}
                   />
 
-                  {/* Large Wrapped Luxury Rose Bouquet SVG */}
-                  <motion.svg
-                    viewBox="0 0 380 420"
-                    className="relative z-10 h-[340px] w-[310px] drop-shadow-[0_24px_38px_rgba(236,72,153,0.22)] sm:h-[410px] sm:w-[370px]"
-                    whileHover={{ scale: 1.04, y: -4 }}
+                  {/* Sculpted Arch Portrait Frame holding the Real Wrapped Rose Bouquet */}
+                  <motion.div
+                    whileHover={{ scale: 1.03, y: -6 }}
                     whileTap={{ scale: 0.97 }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative z-10 w-[290px] overflow-hidden rounded-t-[150px] rounded-b-[32px] border-[5px] border-white bg-white shadow-[0_24px_60px_rgba(236,72,153,0.24)] ring-1 ring-[#F472B6]/35 sm:w-[340px] sm:rounded-t-[175px]"
                   >
-                    <defs>
-                      <linearGradient id="bouquetPaperBack" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#FFF5F9" />
-                        <stop offset="55%" stopColor="#FBCFE8" />
-                        <stop offset="100%" stopColor="#F9A8D4" />
-                      </linearGradient>
-                      <linearGradient id="bouquetPaperFront" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#FFFFFF" />
-                        <stop offset="48%" stopColor="#FDF2F8" />
-                        <stop offset="100%" stopColor="#D1FAE5" />
-                      </linearGradient>
-                      <linearGradient id="bouquetPaperFold" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#FCE7F3" />
-                        <stop offset="100%" stopColor="#A7F3D0" />
-                      </linearGradient>
-                      <linearGradient id="leafMint" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#34D399" />
-                        <stop offset="100%" stopColor="#059669" />
-                      </linearGradient>
-                      <linearGradient id="leafSoft" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#6EE7B7" />
-                        <stop offset="100%" stopColor="#10B981" />
-                      </linearGradient>
-                      <linearGradient id="ribbonMint" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#059669" />
-                        <stop offset="50%" stopColor="#34D399" />
-                        <stop offset="100%" stopColor="#10B981" />
-                      </linearGradient>
-                      <radialGradient id="rosePink" cx="42%" cy="35%" r="65%">
-                        <stop offset="0%" stopColor="#FFF0F6" />
-                        <stop offset="52%" stopColor="#F472B6" />
-                        <stop offset="100%" stopColor="#DB2777" />
-                      </radialGradient>
-                      <radialGradient id="roseCoral" cx="42%" cy="35%" r="65%">
-                        <stop offset="0%" stopColor="#FFF7ED" />
-                        <stop offset="52%" stopColor="#FDA4AF" />
-                        <stop offset="100%" stopColor="#E11D48" />
-                      </radialGradient>
-                      <radialGradient id="roseBlush" cx="42%" cy="35%" r="65%">
-                        <stop offset="0%" stopColor="#FFFFFF" />
-                        <stop offset="55%" stopColor="#FBCFE8" />
-                        <stop offset="100%" stopColor="#EC4899" />
-                      </radialGradient>
-                    </defs>
-
-                    {/* Outer Flared Silk Wrapping Paper (Back Layer) */}
-                    <path
-                      d="M54 172 Q96 86 190 76 Q284 86 326 172 L214 388 Q190 404 166 388 Z"
-                      fill="url(#bouquetPaperBack)"
-                      stroke="#F472B6"
-                      strokeOpacity="0.35"
-                      strokeWidth="1.2"
-                    />
-                    {/* Crisp White Inner Tissue Paper Ruffles */}
-                    <path
-                      d="M72 180 Q118 104 190 96 Q262 104 308 180 L206 376 L174 376 Z"
-                      fill="#FFFFFF"
-                      fillOpacity="0.88"
-                    />
-
-                    {/* Lush Fresh Mint Eucalyptus & Rose Foliage */}
-                    <ellipse cx="94" cy="146" rx="42" ry="18" transform="rotate(-44 94 146)" fill="url(#leafMint)" />
-                    <ellipse cx="286" cy="146" rx="42" ry="18" transform="rotate(44 286 146)" fill="url(#leafMint)" />
-                    <ellipse cx="128" cy="100" rx="34" ry="15" transform="rotate(-62 128 100)" fill="url(#leafSoft)" />
-                    <ellipse cx="252" cy="100" rx="34" ry="15" transform="rotate(62 252 100)" fill="url(#leafSoft)" />
-                    <ellipse cx="190" cy="76" rx="18" ry="38" fill="url(#leafSoft)" />
-                    <ellipse cx="78" cy="196" rx="36" ry="15" transform="rotate(-18 78 196)" fill="url(#leafSoft)" />
-                    <ellipse cx="302" cy="196" rx="36" ry="15" transform="rotate(18 302 196)" fill="url(#leafSoft)" />
-
-                    {/* Helper Rose Cluster — 7 Layered Roses arranged in a full dome */}
-                    {/* Back Left Rose */}
-                    <g transform="translate(122 136)">
-                      {[0, 72, 144, 216, 288].map((d) => (
-                        <ellipse key={d} cx="0" cy="-16" rx="22" ry="26" transform={`rotate(${d})`} fill="url(#roseBlush)" stroke="#FFF" strokeOpacity="0.7" />
-                      ))}
-                      {[36, 156, 276].map((d) => (
-                        <ellipse key={d} cx="0" cy="-8" rx="14" ry="17" transform={`rotate(${d})`} fill="url(#rosePink)" stroke="#FFF" strokeOpacity="0.8" />
-                      ))}
-                      <circle cx="0" cy="0" r="8" fill="#BE185D" fillOpacity="0.55" />
-                    </g>
-
-                    {/* Back Right Rose */}
-                    <g transform="translate(258 136)">
-                      {[0, 72, 144, 216, 288].map((d) => (
-                        <ellipse key={d} cx="0" cy="-16" rx="22" ry="26" transform={`rotate(${d})`} fill="url(#roseBlush)" stroke="#FFF" strokeOpacity="0.7" />
-                      ))}
-                      {[36, 156, 276].map((d) => (
-                        <ellipse key={d} cx="0" cy="-8" rx="14" ry="17" transform={`rotate(${d})`} fill="url(#roseCoral)" stroke="#FFF" strokeOpacity="0.8" />
-                      ))}
-                      <circle cx="0" cy="0" r="8" fill="#BE185D" fillOpacity="0.55" />
-                    </g>
-
-                    {/* Top Center Main Rose */}
-                    <g transform="translate(190 112)">
-                      {[0, 72, 144, 216, 288].map((d) => (
-                        <ellipse key={d} cx="0" cy="-19" rx="25" ry="30" transform={`rotate(${d})`} fill="url(#rosePink)" stroke="#FFF" strokeOpacity="0.75" />
-                      ))}
-                      {[36, 108, 180, 252, 324].map((d) => (
-                        <ellipse key={d} cx="0" cy="-11" rx="16" ry="20" transform={`rotate(${d})`} fill="url(#roseBlush)" stroke="#FFF" strokeOpacity="0.85" />
-                      ))}
-                      <circle cx="0" cy="0" r="9" fill="#DB2777" />
-                    </g>
-
-                    {/* Mid Left Main Rose */}
-                    <g transform="translate(132 188)">
-                      {[0, 72, 144, 216, 288].map((d) => (
-                        <ellipse key={d} cx="0" cy="-18" rx="24" ry="28" transform={`rotate(${d})`} fill="url(#roseCoral)" stroke="#FFF" strokeOpacity="0.75" />
-                      ))}
-                      {[36, 108, 180, 252, 324].map((d) => (
-                        <ellipse key={d} cx="0" cy="-10" rx="15" ry="18" transform={`rotate(${d})`} fill="url(#roseBlush)" stroke="#FFF" strokeOpacity="0.85" />
-                      ))}
-                      <circle cx="0" cy="0" r="8.5" fill="#E11D48" />
-                    </g>
-
-                    {/* Mid Right Main Rose */}
-                    <g transform="translate(248 188)">
-                      {[0, 72, 144, 216, 288].map((d) => (
-                        <ellipse key={d} cx="0" cy="-18" rx="24" ry="28" transform={`rotate(${d})`} fill="url(#rosePink)" stroke="#FFF" strokeOpacity="0.75" />
-                      ))}
-                      {[36, 108, 180, 252, 324].map((d) => (
-                        <ellipse key={d} cx="0" cy="-10" rx="15" ry="18" transform={`rotate(${d})`} fill="url(#roseBlush)" stroke="#FFF" strokeOpacity="0.85" />
-                      ))}
-                      <circle cx="0" cy="0" r="8.5" fill="#BE185D" />
-                    </g>
-
-                    {/* Front Center Hero Rose */}
-                    <g transform="translate(190 176)">
-                      {[0, 72, 144, 216, 288].map((d) => (
-                        <ellipse key={d} cx="0" cy="-21" rx="27" ry="32" transform={`rotate(${d})`} fill="url(#rosePink)" stroke="#FFF" strokeOpacity="0.8" />
-                      ))}
-                      {[36, 108, 180, 252, 324].map((d) => (
-                        <ellipse key={d} cx="0" cy="-12" rx="17" ry="21" transform={`rotate(${d})`} fill="url(#roseCoral)" stroke="#FFF" strokeOpacity="0.85" />
-                      ))}
-                      <circle cx="0" cy="0" r="10" fill="#FFF0F6" stroke="#DB2777" strokeWidth="2.5" />
-                    </g>
-
-                    {/* Delicate White Baby's Breath Sparkle Pearls */}
-                    {[
-                      [88, 166], [156, 86], [224, 86], [292, 166],
-                      [104, 212], [276, 212], [164, 146], [218, 146],
-                    ].map(([cx, cy], idx) => (
-                      <circle
-                        key={idx}
-                        cx={cx}
-                        cy={cy}
-                        r={idx % 2 === 0 ? 4.5 : 3.2}
-                        fill="#FFFFFF"
-                        fillOpacity="0.95"
+                    <div className="relative aspect-[3/4] w-full overflow-hidden">
+                      <img
+                        src={`${import.meta.env.BASE_URL}images/rose-bouquet.jpg`}
+                        alt="Bó hoa hồng sinh nhật Tháng 1"
+                        decoding="async"
+                        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-108"
                       />
-                    ))}
+                      {/* Soft luminous bottom gradient */}
+                      <div
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            'linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 50%, rgba(19,48,42,0.52) 100%)',
+                        }}
+                      />
 
-                    {/* Front Sculpted Paper Cone Folds wrapping the bouquet */}
-                    <path
-                      d="M78 216 Q134 252 190 256 L172 396 Q158 394 148 378 Z"
-                      fill="url(#bouquetPaperFold)"
-                      stroke="#FFFFFF"
-                      strokeWidth="1.4"
-                    />
-                    <path
-                      d="M302 216 Q246 252 190 256 L208 396 Q222 394 232 378 Z"
-                      fill="url(#bouquetPaperFront)"
-                      stroke="#FFFFFF"
-                      strokeWidth="1.4"
-                    />
-                    {/* Front Center Overlap Flap */}
-                    <path
-                      d="M112 228 Q190 278 268 228 L206 394 Q190 406 174 394 Z"
-                      fill="url(#bouquetPaperFront)"
-                      stroke="#F472B6"
-                      strokeOpacity="0.3"
-                      strokeWidth="1.2"
-                    />
+                      {/* Floating Crown + III Medallion on the bouquet */}
+                      <div className="absolute left-1/2 top-5 -translate-x-1/2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1 text-[11px] font-bold tracking-[0.2em] text-[#BE185D] shadow-md backdrop-blur-sm">
+                          <Crown className="h-3.5 w-3.5 text-[#EC4899]" />
+                          THREE OF US · {eventConfig.envelope.sealText}
+                        </span>
+                      </div>
 
-                    {/* Flowing Fresh Mint Silk Ribbon & Bow */}
-                    <path
-                      d="M150 308 Q128 346 116 382 L134 388 Q148 350 166 318 Z"
-                      fill="url(#ribbonMint)"
-                    />
-                    <path
-                      d="M230 308 Q252 346 264 382 L246 388 Q232 350 214 318 Z"
-                      fill="url(#ribbonMint)"
-                    />
-                    <rect x="148" y="294" width="84" height="16" rx="8" fill="url(#ribbonMint)" />
-                    <ellipse cx="164" cy="304" rx="28" ry="14" transform="rotate(-20 164 304)" fill="url(#ribbonMint)" stroke="#ECFDF5" strokeWidth="1.2" />
-                    <ellipse cx="216" cy="304" rx="28" ry="14" transform="rotate(20 216 304)" fill="url(#ribbonMint)" stroke="#ECFDF5" strokeWidth="1.2" />
+                      {/* Bottom Interactive Prompt inside Bouquet */}
+                      <div className="absolute inset-x-4 bottom-4 flex flex-col items-center text-center text-white">
+                        <p className="font-editorial text-2xl font-bold drop-shadow-sm">
+                          Chạm Để Hoa Nở
+                        </p>
+                        <p className="mt-0.5 text-[11px] font-medium text-white/90">
+                          Mở màn 1 Hoàng Tử &amp; 2 Công Chúa
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
 
-                    {/* Center Pearl & Crown Medallion Tag on the Bow */}
-                    <circle cx="190" cy="304" r="20" fill="#FFFFFF" stroke="#EC4899" strokeWidth="1.8" />
-                    <text
-                      x="190"
-                      y="310"
-                      textAnchor="middle"
-                      fill="#BE185D"
-                      fontFamily="Cormorant Garamond, serif"
-                      fontSize="18"
-                      fontWeight="700"
-                    >
-                      III
-                    </text>
-                  </motion.svg>
-
-                  <span className="btn-theme-gradient mt-4 inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-8 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-white shadow-[0_12px_30px_rgba(236,72,153,0.3)] transition-transform group-hover:scale-105">
+                  <span className="btn-theme-gradient mt-6 inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-8 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-white shadow-[0_12px_30px_rgba(236,72,153,0.34)] transition-transform group-hover:scale-105">
                     <Sparkles className="h-4 w-4" />
-                    Chạm để bó hoa bung nở!
+                    Bấm để bó hoa bung nở!
                   </span>
                 </button>
               </motion.div>
