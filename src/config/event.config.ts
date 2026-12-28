@@ -13,7 +13,7 @@ export const eventConfig: EventConfig = {
   eventName: 'THREE OF US',
   tagline: 'MỘT NGÀY – BA ĐIỀU ƯỚC',
   subtitle: 'Tiệc Sinh Nhật Đặc Biệt',
-  heroQuote: 'Cùng nâng ly, mỉm cười và lưu giữ những khoảnh khắc đẹp nhất tháng Giêng.',
+  heroQuote: 'Cùng nâng ly, mỉm cười và lưu giữ những khoảnh khắc đẹp nhất tháng 1.',
   companyName: 'Private Birthday Party',
   companyLogoText: 'THREE OF US',
   companyLogoUrl: '', // Để trống để dùng monogram cao cấp, hoặc dán đường dẫn logo PNG/SVG
@@ -30,7 +30,7 @@ export const eventConfig: EventConfig = {
     salutation: 'Trân trọng kính mời',
     guestGroup: 'QUÝ ANH CHỊ VÀ TOÀN THỂ ĐỒNG NGHIỆP',
     message:
-      'Tháng Giêng lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của ba thành viên tháng 01 — Công Thành, An Ngân và Hương Giang — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
+      'Tháng 1 lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của ba thành viên tháng 1 — Công Thành, An Ngân và Hương Giang — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
     dateDisplay: 'Thứ Sáu, ngày 08 tháng 01 năm 2027',
     timeDisplay: '18:00 – 23:00',
     venueName: 'Quán nhậu Tuấn Hói',

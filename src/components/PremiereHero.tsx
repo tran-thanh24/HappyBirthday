@@ -124,7 +124,7 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({
         >
           <Sparkles className="h-3.5 w-3.5 text-[#EC4899]" />
           <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#047857] sm:text-[11px]">
-            Birthday Party Edition · Tháng 01
+            Birthday Party Edition · Tháng 1
           </span>
         </motion.div>
 
