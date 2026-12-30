@@ -168,14 +168,26 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({
                 key={c.id}
                 href="#bloom"
                 title={c.name}
-                className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-white shadow-md ring-2 transition-transform duration-300 hover:z-10 hover:scale-110 sm:h-14 sm:w-14"
-                style={{ ['--tw-ring-color' as string]: c.accentColor }}
+                className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 border-white shadow-md ring-2 transition-transform duration-300 hover:z-10 hover:scale-110 sm:h-14 sm:w-14"
+                style={{
+                  ['--tw-ring-color' as string]: c.accentColor,
+                  backgroundColor: c.accentSoft,
+                }}
               >
-                <img
-                  src={c.portraitUrl}
-                  alt={c.name}
-                  className="h-full w-full object-cover object-top"
-                />
+                {c.portraitUrl ? (
+                  <img
+                    src={c.portraitUrl}
+                    alt={c.name}
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <span
+                    className="font-editorial text-lg font-bold tracking-wider"
+                    style={{ color: c.accentColor }}
+                  >
+                    {c.monogram}
+                  </span>
+                )}
               </a>
             ))}
           </div>

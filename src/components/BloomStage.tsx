@@ -219,12 +219,21 @@ export const BloomStage: React.FC = () => {
                         {!isActive ? (
                           /* Collapsed Vertical Strip */
                           <>
-                            <img
-                              src={person.portraitUrl}
-                              alt={person.name}
-                              decoding="async"
-                              className="h-full w-full scale-105 object-cover object-center brightness-[0.72] transition-all duration-500 hover:brightness-90"
-                            />
+                            {person.portraitUrl ? (
+                              <img
+                                src={person.portraitUrl}
+                                alt={person.name}
+                                decoding="async"
+                                className="h-full w-full scale-105 object-cover object-center brightness-[0.72] transition-all duration-500 hover:brightness-90"
+                              />
+                            ) : (
+                              <div
+                                className="flex h-full w-full items-center justify-center"
+                                style={{
+                                  background: `linear-gradient(180deg, ${person.accentSoft} 0%, ${person.accentColor} 100%)`,
+                                }}
+                              />
+                            )}
                             <div
                               className="pointer-events-none absolute inset-0"
                               style={{
@@ -249,14 +258,39 @@ export const BloomStage: React.FC = () => {
                         ) : (
                           /* Expanded 2-Column Editorial Spread */
                           <div className="grid h-full grid-cols-12">
-                            {/* Left: 100% Unobstructed Crisp Portrait */}
-                            <div className="relative col-span-5 h-full overflow-hidden bg-[#FFF5F9]">
-                              <img
-                                src={person.portraitUrl}
-                                alt={person.name}
-                                decoding="async"
-                                className="h-full w-full object-cover object-center"
-                              />
+                            {/* Left: 100% Unobstructed Crisp Portrait or Elegant Monogram */}
+                            <div
+                              className="relative col-span-5 h-full overflow-hidden"
+                              style={{ backgroundColor: person.accentSoft }}
+                            >
+                              {person.portraitUrl ? (
+                                <img
+                                  src={person.portraitUrl}
+                                  alt={person.name}
+                                  decoding="async"
+                                  className="h-full w-full object-cover object-center"
+                                />
+                              ) : (
+                                <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                                  <div
+                                    className="flex h-28 w-28 items-center justify-center rounded-full border-2 bg-white/90 shadow-md"
+                                    style={{ borderColor: person.accentColor }}
+                                  >
+                                    <span
+                                      className="font-editorial text-5xl font-bold tracking-wider"
+                                      style={{ color: person.accentColor }}
+                                    >
+                                      {person.monogram}
+                                    </span>
+                                  </div>
+                                  <p
+                                    className="mt-4 text-xs font-bold uppercase tracking-[0.22em]"
+                                    style={{ color: person.accentColor }}
+                                  >
+                                    {person.role}
+                                  </p>
+                                </div>
+                              )}
                               <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
                                 <span
                                   className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-sm"
@@ -383,12 +417,37 @@ export const BloomStage: React.FC = () => {
                       className="overflow-hidden rounded-3xl border-2 bg-white shadow-[0_18px_50px_rgba(19,48,42,0.1)]"
                       style={{ borderColor: `${activePerson.accentColor}66` }}
                     >
-                      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#FFF5F9]">
-                        <img
-                          src={activePerson.portraitUrl}
-                          alt={activePerson.name}
-                          className="h-full w-full object-cover object-center"
-                        />
+                      <div
+                        className="relative aspect-[3/4] w-full overflow-hidden"
+                        style={{ backgroundColor: activePerson.accentSoft }}
+                      >
+                        {activePerson.portraitUrl ? (
+                          <img
+                            src={activePerson.portraitUrl}
+                            alt={activePerson.name}
+                            className="h-full w-full object-cover object-center"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                            <div
+                              className="flex h-28 w-28 items-center justify-center rounded-full border-2 bg-white/90 shadow-md"
+                              style={{ borderColor: activePerson.accentColor }}
+                            >
+                              <span
+                                className="font-editorial text-5xl font-bold tracking-wider"
+                                style={{ color: activePerson.accentColor }}
+                              >
+                                {activePerson.monogram}
+                              </span>
+                            </div>
+                            <p
+                              className="mt-4 text-xs font-bold uppercase tracking-[0.22em]"
+                              style={{ color: activePerson.accentColor }}
+                            >
+                              {activePerson.role}
+                            </p>
+                          </div>
+                        )}
                         <span
                           className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-sm"
                           style={{ backgroundColor: activePerson.accentColor }}
@@ -482,11 +541,23 @@ export const BloomStage: React.FC = () => {
                               : 'transparent',
                           }}
                         >
-                          <img
-                            src={c.portraitUrl}
-                            alt={c.name}
-                            className="h-11 w-11 rounded-full object-cover object-top"
-                          />
+                          {c.portraitUrl ? (
+                            <img
+                              src={c.portraitUrl}
+                              alt={c.name}
+                              className="h-11 w-11 rounded-full object-cover object-top"
+                            />
+                          ) : (
+                            <div
+                              className="flex h-11 w-11 items-center justify-center rounded-full font-editorial text-base font-bold"
+                              style={{
+                                backgroundColor: c.accentSoft,
+                                color: c.accentColor,
+                              }}
+                            >
+                              {c.monogram}
+                            </div>
+                          )}
                           <span className="w-full truncate text-center text-[10px] font-semibold text-[#13302A]">
                             {c.name.split(' ').slice(-1)[0]}
                           </span>

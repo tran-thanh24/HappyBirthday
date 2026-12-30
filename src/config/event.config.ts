@@ -133,7 +133,7 @@ export const eventConfig: EventConfig = {
         'Chúc Văn Bằng bước sang tuổi mới thật nhiều sức khỏe, sự nghiệp thăng tiến vững vàng, mọi dự án đều thành công rực rỡ và luôn hạnh phúc.',
       candleWish:
         'Chúc tuổi mới gặt hái thật nhiều cột mốc đáng tự hào, vạn sự hanh thông và ngập tràn niềm vui.',
-      portraitUrl: `${BASE_URL}images/celebrant-4.jpg?v=4`,
+      portraitUrl: '',
       accentColor: '#7C3AED',
       accentSoft: '#F3E8FF',
       monogram: 'VB',
