@@ -32,7 +32,7 @@ export const eventConfig: EventConfig = {
     message:
       'Tháng 1 lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của ba thành viên tháng 1 — Công Thành, An Ngân và Hương Giang — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
     dateDisplay: 'Thứ Sáu, ngày 08 tháng 01 năm 2027',
-    timeDisplay: 'Từ 18:00 – Không giới hạn',
+    timeDisplay: 'Từ 18:00 – Tới bến',
     venueName: 'Quán nhậu Tuấn Hói',
     venueAddress: 'Cùng tụ họp nâng ly và chung vui tại Quán nhậu Tuấn Hói',
     dressCode: 'Tự do & Thoải mái',
