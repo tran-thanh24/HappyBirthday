@@ -137,19 +137,25 @@ export const GoldenTicket: React.FC = () => {
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6B867E]">
                       Dress Code
                     </p>
-                    <p className="mt-1 text-xs font-semibold text-[#13302A]">
+                    <p className="mt-1 font-editorial text-xl font-bold text-[#13302A]">
                       {invitation.dressCode}
                     </p>
-                    <div className="mt-2.5 flex items-center gap-2">
-                      {invitation.dressCodeColors.map((c) => (
-                        <span
-                          key={c.name}
-                          title={c.name}
-                          className="h-5 w-5 rounded-full border border-[#13302A]/15 shadow-xs"
-                          style={{ backgroundColor: c.hex }}
-                        />
-                      ))}
-                    </div>
+                    {invitation.dressCodeColors.length > 0 ? (
+                      <div className="mt-2.5 flex items-center gap-2">
+                        {invitation.dressCodeColors.map((c) => (
+                          <span
+                            key={c.name}
+                            title={c.name}
+                            className="h-5 w-5 rounded-full border border-[#13302A]/15 shadow-xs"
+                            style={{ backgroundColor: c.hex }}
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="mt-0.5 text-xs text-[#5B756D]">
+                        Cứ mặc trang phục bạn thấy thoải mái và tự tin nhất nhé!
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

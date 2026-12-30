@@ -35,13 +35,8 @@ export const eventConfig: EventConfig = {
     timeDisplay: '18:00 – 23:00',
     venueName: 'Quán nhậu Tuấn Hói',
     venueAddress: 'Cùng tụ họp nâng ly và chung vui tại Quán nhậu Tuấn Hói',
-    dressCode: 'Hồng Phấn · Xanh Mint · Trắng Kem · Vàng Pastel',
-    dressCodeColors: [
-      { name: 'Hồng Phấn', hex: '#F9A8D4' },
-      { name: 'Xanh Mint', hex: '#6EE7B7' },
-      { name: 'Trắng Kem', hex: '#FFFBF5' },
-      { name: 'Vàng Pastel', hex: '#FDE68A' },
-    ],
+    dressCode: 'Tự do & Thoải mái',
+    dressCodeColors: [],
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Qu%C3%A1n+nh%E1%BA%ADu+Tu%E1%BA%A5n+H%C3%B3i',
   },
