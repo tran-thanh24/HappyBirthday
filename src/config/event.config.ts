@@ -33,12 +33,12 @@ export const eventConfig: EventConfig = {
       'Tháng 1 lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của ba thành viên tháng 1 — Công Thành, An Ngân và Hương Giang — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
     dateDisplay: 'Thứ Sáu, ngày 08 tháng 01 năm 2027',
     timeDisplay: 'Từ 18:00 – Tới bến',
-    venueName: 'Quán nhậu Tuấn Hói',
-    venueAddress: 'Đối diện 306 Dương Văn Bé',
+    venueName: 'Quán Thượng Hải',
+    venueAddress: '478B Minh Khai',
     dressCode: 'Tự do & Thoải mái',
     dressCodeColors: [],
     googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=306+D%C6%B0%C6%A1ng+V%C4%83n+B%C3%A9,+H%C3%A0+N%E1%BB%99i',
+      'https://www.google.com/maps/search/?api=1&query=478B+Minh+Khai,+H%C3%A0+N%E1%BB%99i',
   },
 
   dateTime: {
