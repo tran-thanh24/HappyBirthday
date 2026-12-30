@@ -39,10 +39,10 @@ export const ThankYouSection: React.FC = () => {
 
         <p className="mx-auto max-w-xl text-sm leading-[1.85] text-[#3D5B53] sm:text-base">
           Sự hiện diện, những nụ cười rạng rỡ và lời chúc chân thành của bạn
-          chính là món quà ý nghĩa nhất dành cho ba nhân vật chính — Công Thành,
-          An Ngân và Hương Giang — trong dịp sinh nhật đặc biệt này. Cảm ơn bạn
-          đã luôn đồng hành, sẻ chia và cùng nhau tạo nên một tập thể thật ấm
-          áp.
+          chính là món quà ý nghĩa nhất dành cho bốn nhân vật chính — Công
+          Thành, An Ngân, Hương Giang và Văn Bằng — trong dịp sinh nhật đặc biệt
+          này. Cảm ơn bạn đã luôn đồng hành, sẻ chia và cùng nhau tạo nên một
+          tập thể thật ấm áp.
         </p>
 
         <p className="mt-4 font-editorial text-xl italic font-medium text-[#BE185D] sm:text-2xl">

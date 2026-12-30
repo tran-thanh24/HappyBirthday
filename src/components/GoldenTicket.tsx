@@ -241,7 +241,7 @@ export const GoldenTicket: React.FC = () => {
                   )}
                 </div>
                 <span className="mt-2 font-mono text-[9px] font-semibold tracking-[0.24em] text-[#047857]">
-                  TOU-2027-0108
+                  FOU-2027-0108
                 </span>
               </div>
             </div>

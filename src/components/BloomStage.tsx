@@ -5,7 +5,7 @@ import { Heart, Sparkles, RotateCcw, CalendarHeart, Crown } from 'lucide-react';
 import { eventConfig } from '../config/event.config';
 import { soundEngine } from '../utils/audio';
 
-const PRINCE_IDS = new Set(['cong-thanh']);
+const PRINCE_IDS = new Set(['cong-thanh', 'van-bang']);
 
 function getRoyalTitle(id: string): string {
   return PRINCE_IDS.has(id) ? 'Hoàng Tử' : 'Công Chúa';
@@ -88,12 +88,12 @@ export const BloomStage: React.FC = () => {
         >
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.26em] text-[#BE185D] shadow-xs ring-1 ring-black/5">
             <Crown className="h-3.5 w-3.5 text-[#EC4899]" />
-            1 Hoàng Tử · 2 Công Chúa · Tháng 1
+            2 Hoàng Tử · 2 Công Chúa · Tháng 1
           </span>
           <h2 className="mt-3 font-editorial text-4xl font-bold text-[#13302A] sm:text-6xl">
             {bloomed ? (
               <>
-                Một Hoàng Tử &amp; <span className="text-liquid-gold">Hai Công Chúa</span>
+                Hai Hoàng Tử &amp; <span className="text-liquid-gold">Hai Công Chúa</span>
               </>
             ) : (
               <>
@@ -103,8 +103,8 @@ export const BloomStage: React.FC = () => {
           </h2>
           <p className="mt-3 text-sm text-[#4A6860] sm:text-base">
             {bloomed
-              ? 'Chạm vào từng nhân vật để đọc câu chuyện và gửi lời chúc riêng tới 1 Hoàng Tử & 2 Công Chúa của tháng 1.'
-              : 'Chạm vào bó hoa hồng lớn để bó hoa bung nở, mở màn giới thiệu 1 Hoàng Tử và 2 Công Chúa của bữa tiệc.'}
+              ? 'Chạm vào từng nhân vật để đọc câu chuyện và gửi lời chúc riêng tới 2 Hoàng Tử & 2 Công Chúa của tháng 1.'
+              : 'Chạm vào bó hoa hồng lớn để bó hoa bung nở, mở màn giới thiệu 2 Hoàng Tử và 2 Công Chúa của bữa tiệc.'}
           </p>
         </motion.div>
 
@@ -165,7 +165,7 @@ export const BloomStage: React.FC = () => {
                       <div className="absolute left-1/2 top-5 -translate-x-1/2">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1 text-[11px] font-bold tracking-[0.2em] text-[#BE185D] shadow-md backdrop-blur-sm">
                           <Crown className="h-3.5 w-3.5 text-[#EC4899]" />
-                          THREE OF US · {eventConfig.envelope.sealText}
+                          {eventConfig.eventName} · {eventConfig.envelope.sealText}
                         </span>
                       </div>
 
@@ -175,7 +175,7 @@ export const BloomStage: React.FC = () => {
                           Chạm Để Hoa Nở
                         </p>
                         <p className="mt-0.5 text-[11px] font-medium text-white/90">
-                          Mở màn 1 Hoàng Tử &amp; 2 Công Chúa
+                          Mở màn 2 Hoàng Tử &amp; 2 Công Chúa
                         </p>
                       </div>
                     </div>
@@ -462,8 +462,8 @@ export const BloomStage: React.FC = () => {
                     </motion.div>
                   </AnimatePresence>
 
-                  {/* 3-Avatar Selector Dock on Mobile */}
-                  <div className="mt-4 grid grid-cols-3 gap-2.5">
+                  {/* 4-Avatar Selector Dock on Mobile */}
+                  <div className="mt-4 grid grid-cols-4 gap-2">
                     {celebrants.map((c, idx) => {
                       const isCurrent = idx === activeIndex;
                       return (

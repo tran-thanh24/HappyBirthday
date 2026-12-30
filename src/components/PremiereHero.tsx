@@ -222,7 +222,7 @@ export const PremiereHero: React.FC<PremiereHeroProps> = ({
             href="#bloom"
             className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#13302A]/20 bg-white/90 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#13302A] shadow-xs transition-colors hover:bg-[#13302A] hover:text-white"
           >
-            Khai hoa 3 nhân vật
+            Khai hoa 4 nhân vật
           </a>
         </motion.div>
       </div>

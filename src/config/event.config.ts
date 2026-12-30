@@ -10,19 +10,19 @@ import type { EventConfig } from '../types';
 const BASE_URL = import.meta.env.BASE_URL;
 
 export const eventConfig: EventConfig = {
-  eventName: 'THREE OF US',
-  tagline: 'MỘT NGÀY – BA ĐIỀU ƯỚC',
+  eventName: 'FOUR OF US',
+  tagline: 'MỘT NGÀY – BỐN ĐIỀU ƯỚC',
   subtitle: 'Tiệc Sinh Nhật Đặc Biệt',
   heroQuote: 'Cùng nâng ly, mỉm cười và lưu giữ những khoảnh khắc đẹp nhất tháng 1.',
   companyName: 'Private Birthday Party',
-  companyLogoText: 'THREE OF US',
+  companyLogoText: 'FOUR OF US',
   companyLogoUrl: '', // Để trống để dùng monogram cao cấp, hoặc dán đường dẫn logo PNG/SVG
   heroImageUrl: `${BASE_URL}images/hero-cake.jpg`,
 
   envelope: {
     teaser: 'Bạn có một lời mời đặc biệt',
     buttonLabel: 'Chạm để mở thiệp',
-    sealText: 'III',
+    sealText: 'IV',
     editionLabel: 'Private Birthday Party',
   },
 
@@ -30,7 +30,7 @@ export const eventConfig: EventConfig = {
     salutation: 'Trân trọng kính mời',
     guestGroup: 'QUÝ ANH CHỊ VÀ TOÀN THỂ ĐỒNG NGHIỆP',
     message:
-      'Tháng 1 lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của ba thành viên tháng 1 — Công Thành, An Ngân và Hương Giang — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
+      'Tháng 1 lại về mang theo những khởi đầu mới và thật nhiều niềm vui. Nhân dịp sinh nhật của bốn thành viên tháng 1 — Công Thành, An Ngân, Hương Giang và Văn Bằng — chúng tôi trân trọng kính mời bạn cùng đến chung vui, nâng ly chúc mừng và lưu giữ thêm thật nhiều kỷ niệm đáng nhớ bên nhau.',
     dateDisplay: 'Thứ Sáu, ngày 08 tháng 01 năm 2027',
     timeDisplay: 'Từ 18:00 – Tới bến',
     venueName: 'Quán nhậu Tuấn Hói',
@@ -120,6 +120,24 @@ export const eventConfig: EventConfig = {
       accentSoft: '#F0F9FF',
       monogram: 'HG',
       quote: 'Vững vàng từ những điều nhỏ bé, trọn vẹn trong từng khoảnh khắc.',
+    },
+    {
+      id: 'van-bang',
+      name: 'Nguyễn Văn Bằng',
+      role: 'Trợ lý Ban dự án',
+      department: 'Ban Dự Án',
+      birthDate: '23 Tháng 01',
+      shortIntro:
+        'Chững chạc, chỉn chu và luôn hết mình trong công việc — người kết nối nhịp nhàng mọi đầu việc và lan tỏa tinh thần tích cực tới đồng đội.',
+      personalWish:
+        'Chúc Văn Bằng bước sang tuổi mới thật nhiều sức khỏe, sự nghiệp thăng tiến vững vàng, mọi dự án đều thành công rực rỡ và luôn hạnh phúc.',
+      candleWish:
+        'Chúc tuổi mới gặt hái thật nhiều cột mốc đáng tự hào, vạn sự hanh thông và ngập tràn niềm vui.',
+      portraitUrl: `${BASE_URL}images/celebrant-4.jpg?v=4`,
+      accentColor: '#7C3AED',
+      accentSoft: '#F3E8FF',
+      monogram: 'VB',
+      quote: 'Tận tâm trong từng dự án, vững bước trên mọi hành trình.',
     },
   ],
 
