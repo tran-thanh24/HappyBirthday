@@ -34,11 +34,11 @@ export const eventConfig: EventConfig = {
     dateDisplay: 'Thứ Sáu, ngày 08 tháng 01 năm 2027',
     timeDisplay: 'Từ 18:00 – Tới bến',
     venueName: 'Quán nhậu Tuấn Hói',
-    venueAddress: 'Cùng tụ họp nâng ly và chung vui tại Quán nhậu Tuấn Hói',
+    venueAddress: 'Đối diện 306 Dương Văn Bé',
     dressCode: 'Tự do & Thoải mái',
     dressCodeColors: [],
     googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Qu%C3%A1n+nh%E1%BA%ADu+Tu%E1%BA%A5n+H%C3%B3i',
+      'https://www.google.com/maps/search/?api=1&query=306+D%C6%B0%C6%A1ng+V%C4%83n+B%C3%A9,+H%C3%A0+N%E1%BB%99i',
   },
 
   dateTime: {
